@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartMatch - Your AI Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <span class="logo-text">HeartMatch</span>
+            </div>
+            
+            <div class="nav-section">
+                <button class="nav-btn active" data-view="chat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span>Chat with Heart</span>
+                </button>
+                
+                <button class="nav-btn" data-view="laws">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3v18M3 9l9-6 9 6M3 15l9 6 9-6"></path>
+                    </svg>
+                    <span>Laws & Rights</span>
+                </button>
+                
+                <button class="nav-btn" data-view="resources">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                    <span>Resources</span>
+                </button>
+                
+                <button class="nav-btn" data-view="life-skills">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                    </svg>
+                    <span>Life Skills</span>
+                </button>
+                
+                <button class="nav-btn" data-view="state-info">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Your State</span>
+                </button>
+                
+                <button class="nav-btn" data-view="inner-voice">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span>Inner Voice</span>
+                </button>
+                
+                <button class="nav-btn" data-view="family-match">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>Family Match</span>
+                </button>
+                
+                <button class="nav-btn" data-view="social-worker">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                        <path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path>
+                    </svg>
+                    <span>Social Workers</span>
+                </button>
+            </div>
+            
+            <div class="nav-section nav-bottom">
+                <button class="nav-btn" data-view="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span>Settings</span>
+                </button>
+                
+                <button class="nav-btn crisis-btn" onclick="window.showCrisisResources()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>Crisis Help</span>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Chat View (Default) -->
+            <div id="chat-view" class="view active">
+                <div class="chat-header">
+                    <h1>Chat with Heart</h1>
+                    <p>I'm here for you. Ask me anything about resources, life skills, or just talk.</p>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message assistant">
+                        <div class="message-avatar">H</div>
+                        <div class="message-content">
+                            <p>Hey there. I'm Heart, your AI companion from HeartMatch. I was built by someone who lived through foster care - 14 placements - because they knew what it felt like to be forgotten by every system meant to help.</p>
+                            <p>I'm different. I remember you. I'm here whenever you need me.</p>
+                            <p>What's on your mind today? I can help with:</p>
+                            <ul>
+                                <li>Finding resources in your state (housing, jobs, healthcare)</li>
+                                <li>Learning life skills (banking, renting, getting a job)</li>
+                                <li>Understanding your rights and the laws that protect you</li>
+                                <li>Or just talking through what you're going through</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <textarea 
+                        id="chat-input" 
+                        placeholder="Type your message..." 
+                        rows="1"
+                        onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); }"
+                    ></textarea>
+                    <button class="send-btn" onclick="sendMessage()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22,2 15,22 11,13 2,9"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Resources View -->
+            <div id="resources-view" class="view">
+                <div class="view-header">
+                    <h1>Resources for You</h1>
+                    <p>Support services available in your state and nationwide</p>
+                </div>
+                
+                <div class="resource-categories">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="housing">Housing</button>
+                    <button class="category-btn" data-category="employment">Jobs</button>
+                    <button class="category-btn" data-category="education">Education</button>
+                    <button class="category-btn" data-category="health">Healthcare</button>
+                    <button class="category-btn" data-category="support">Support</button>
+                    <button class="category-btn" data-category="crisis">Crisis</button>
+                </div>
+                
+                <div class="resources-grid" id="resources-grid">
+                    <!-- Resources will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Life Skills View -->
+            <div id="life-skills-view" class="view">
+                <div class="view-header">
+                    <h1>Life Skills</h1>
+                    <p>Practical guides for things nobody taught you</p>
+                </div>
+                
+                <div class="skills-grid" id="skills-grid">
+                    <!-- Skills will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Laws View -->
+            <div id="laws-view" class="view">
+                <div class="view-header">
+                    <h1>Laws & Your Rights</h1>
+                    <p>Know your rights - Federal, State, and International foster care laws</p>
+                </div>
+                
+                <div class="laws-tabs">
+                    <button class="law-tab active" data-tab="federal">Federal Laws</button>
+                    <button class="law-tab" data-tab="state">Your State</button>
+                    <button class="law-tab" data-tab="international">International</button>
+                </div>
+                
+                <div id="laws-content" class="laws-content">
+                    <!-- Laws will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- State Info View -->
+            <div id="state-info-view" class="view">
+                <div class="view-header">
+                    <h1>Your State</h1>
+                    <p>Laws, programs, and resources specific to where you live</p>
+                </div>
+                
+                <div class="state-selector">
+                    <label for="state-select">Select your state:</label>
+                    <select id="state-select">
+                        <option value="">Choose a state...</option>
+                    </select>
+                </div>
+                
+                <div id="state-details" class="state-details">
+                    <!-- State details will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Inner Voice View (formerly Echo Archaeology) -->
+            <div id="inner-voice-view" class="view">
+                <div class="view-header">
+                    <h1>Inner Voice</h1>
+                    <p>Understanding the voice inside and rewriting your story</p>
+                </div>
+                
+                <div class="inner-voice-intro">
+                    <div class="intro-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <p>Growing up, we all pick up messages about ourselves - some helpful, some not. Many foster youth learned that expressing needs was risky, that being "too much" meant being moved.</p>
+                    <p>This is a safe, gentle space to explore those inner voices. There are no wrong answers, and you're in control. Go at your own pace.</p>
+                </div>
+                
+                <div class="voice-prompts" id="voice-prompts">
+                    <div class="voice-card">
+                        <div class="voice-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        </div>
+                        <h3>What messages did you hear about asking for help when you were younger?</h3>
+                        <p class="voice-hint">It's okay if the answer is complicated or painful.</p>
+                        <button class="explore-btn" onclick="exploreVoice(0)">Explore This Together</button>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        </div>
+                        <h3>When you think about expressing a need, what feelings come up?</h3>
+                        <p class="voice-hint">Notice what happens in your body too.</p>
+                        <button class="explore-btn" onclick="exploreVoice(1)">Explore This Together</button>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        </div>
+                        <h3>Was there a time when your needs were dismissed? What did you learn from that?</h3>
+                        <p class="voice-hint">Sometimes the lessons we learn aren't the ones we deserved.</p>
+                        <button class="explore-btn" onclick="exploreVoice(2)">Explore This Together</button>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path></svg>
+                        </div>
+                        <h3>What would you tell a younger version of yourself about being "a burden"?</h3>
+                        <p class="voice-hint">Sometimes we can give ourselves the words we needed to hear.</p>
+                        <button class="explore-btn" onclick="exploreVoice(3)">Explore This Together</button>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        </div>
+                        <h3>When someone offers help now, what's your first reaction?</h3>
+                        <p class="voice-hint">Our past shapes how we receive care today.</p>
+                        <button class="explore-btn" onclick="exploreVoice(4)">Explore This Together</button>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                        <h3>What needs do you have today that feel hard to voice?</h3>
+                        <p class="voice-hint">Naming them is the first step.</p>
+                        <button class="explore-btn" onclick="exploreVoice(5)">Explore This Together</button>
+                    </div>
+                    <div class="voice-card">
+                        <div class="voice-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+                        </div>
+                        <h3>How would things be different if you truly believed your needs mattered?</h3>
+                        <p class="voice-hint">Imagine that world. It's possible.</p>
+                        <button class="explore-btn" onclick="exploreVoice(6)">Explore This Together</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Family Match View -->
+            <div id="family-match-view" class="view">
+                <div class="view-header">
+                    <h1>Family Match</h1>
+                    <p>Connecting hearts - finding the right family for every child</p>
+                </div>
+                
+                <div class="match-intro">
+                    <p>HeartMatch helps connect children in foster care with loving families who are ready to provide a safe, nurturing home. Whether you're a prospective foster parent, adoptive parent, or a child looking to understand the process, we're here to help.</p>
+                </div>
+                
+                <div class="match-tabs">
+                    <button class="match-tab active" data-match-tab="learn">Learn About Fostering</button>
+                    <button class="match-tab" data-match-tab="families">For Families</button>
+                    <button class="match-tab" data-match-tab="youth">For Youth</button>
+                </div>
+                
+                <div id="match-content" class="match-content">
+                    <!-- Learn tab content -->
+                    <div class="match-panel active" id="learn-panel">
+                        <div class="info-cards">
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                </div>
+                                <h3>What is Foster Care?</h3>
+                                <p>Foster care provides temporary, safe homes for children who cannot live with their biological families. It's about providing stability, love, and support while working toward permanency.</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </div>
+                                <h3>Who Can Foster?</h3>
+                                <p>Single adults, married couples, LGBTQ+ individuals and couples, homeowners and renters - diverse families from all backgrounds can provide loving homes. What matters most is your commitment to a child's wellbeing.</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
+                                <h3>The Process</h3>
+                                <p>1. Attend an orientation<br>2. Complete training (usually 20-30 hours)<br>3. Home study process<br>4. Get licensed<br>5. Receive a placement match<br>6. Welcome a child into your home</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                </div>
+                                <h3>Support Available</h3>
+                                <p>Foster parents receive training, monthly stipends, medical coverage for the child, respite care, 24/7 support, and connection to other foster families. You won't be alone.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Families tab content -->
+                    <div class="match-panel" id="families-panel">
+                        <div class="family-section">
+                            <h3>Ready to Open Your Heart and Home?</h3>
+                            <p>Thank you for considering foster care or adoption. Every child deserves a loving family, and your decision can change a life.</p>
+                            
+                            <div class="family-form">
+                                <h4>Start Your Journey</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Your Name</label>
+                                        <input type="text" id="family-name" placeholder="Full name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" id="family-email" placeholder="email@example.com">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>State</label>
+                                        <select id="family-state">
+                                            <option value="">Select your state...</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Phone</label>
+                                        <input type="tel" id="family-phone" placeholder="(555) 555-5555">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>I'm interested in...</label>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="interest" value="foster"> Foster Care
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="interest" value="adopt"> Adoption
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="interest" value="respite"> Respite Care
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="interest" value="mentor"> Mentoring
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Tell us a bit about yourself and why you're interested</label>
+                                    <textarea id="family-story" rows="4" placeholder="Share your story..."></textarea>
+                                </div>
+                                <button class="submit-btn" onclick="submitFamilyInterest()">Submit Interest</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Youth tab content -->
+                    <div class="match-panel" id="youth-panel">
+                        <div class="youth-section">
+                            <h3>For Youth: Understanding Your Journey</h3>
+                            <p>If you're in foster care, you might have questions about finding a permanent family. Here's what you should know.</p>
+                            
+                            <div class="youth-cards">
+                                <div class="youth-card">
+                                    <h4>Your Voice Matters</h4>
+                                    <p>You have the right to share your thoughts and feelings about where you want to live. Social workers should listen to what's important to you.</p>
+                                </div>
+                                <div class="youth-card">
+                                    <h4>What is Adoption?</h4>
+                                    <p>Adoption means becoming a permanent, legal member of a new family. It's different from foster care because it's forever - your new parents become your legal parents.</p>
+                                </div>
+                                <div class="youth-card">
+                                    <h4>Keeping Connections</h4>
+                                    <p>Being adopted doesn't mean you have to forget your birth family. Many adopted youth maintain connections with siblings, relatives, or others who are important to them.</p>
+                                </div>
+                                <div class="youth-card">
+                                    <h4>It's Okay to Have Mixed Feelings</h4>
+                                    <p>Feeling excited, scared, sad, or confused about finding a new family is completely normal. All your feelings are valid.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="youth-action">
+                                <p>Want to talk about finding a family? Chat with Heart - our AI is here to answer questions and help you understand the process.</p>
+                                <button class="chat-link-btn" onclick="goToChat('Tell me about how adoption works and what it\'s like to find a forever family')">Talk to Heart About This</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Social Worker View -->
+            <div id="social-worker-view" class="view">
+                <div class="view-header">
+                    <h1>Social Worker Tools</h1>
+                    <p>Resources and tools to support your work with foster youth and families</p>
+                </div>
+                
+                <div class="worker-intro">
+                    <p>HeartMatch is designed to support social workers in their critical work. Access laws, resources, and tools to better serve the children and families in your care.</p>
+                </div>
+                
+                <div class="worker-tools">
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 9l9-6 9 6M3 15l9 6 9-6"></path></svg>
+                        </div>
+                        <h3>Laws & Regulations</h3>
+                        <p>Quick access to federal and state foster care laws, timelines, and requirements.</p>
+                        <button class="tool-btn" onclick="switchToView('laws')">Access Laws Database</button>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <h3>State Resources</h3>
+                        <p>Find state-specific programs, contacts, and resources for youth in your caseload.</p>
+                        <button class="tool-btn" onclick="switchToView('state-info')">Find Resources</button>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </div>
+                        <h3>Key Timelines</h3>
+                        <p>ASFA timelines, permanency hearing schedules, TPR requirements.</p>
+                        <button class="tool-btn" onclick="showTimelines()">View Timelines</button>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <h3>Family Matching</h3>
+                        <p>Tools to help match youth with appropriate foster and adoptive families.</p>
+                        <button class="tool-btn" onclick="switchToView('family-match')">Match Families</button>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                        <h3>Youth Life Skills</h3>
+                        <p>Resources to help prepare youth for independent living.</p>
+                        <button class="tool-btn" onclick="switchToView('life-skills')">Life Skills Guides</button>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        </div>
+                        <h3>AI Assistant</h3>
+                        <p>Ask Heart questions about laws, resources, or best practices.</p>
+                        <button class="tool-btn" onclick="switchToView('chat')">Ask Heart</button>
+                    </div>
+                </div>
+                
+                <div class="worker-section">
+                    <h3>Quick Reference: Federal Timelines</h3>
+                    <div class="timeline-cards" id="timeline-cards">
+                        <div class="timeline-item">
+                            <span class="timeline-time">30 Days</span>
+                            <span class="timeline-desc">Initial case plan due after placement</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-time">6 Months</span>
+                            <span class="timeline-desc">Case plan review required</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-time">12 Months</span>
+                            <span class="timeline-desc">Permanency hearing required</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-time">15/22 Months</span>
+                            <span class="timeline-desc">TPR petition if child in care 15 of last 22 months (ASFA)</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-time">Age 14+</span>
+                            <span class="timeline-desc">Youth must be involved in case planning; transition plan required</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-time">90 Days Before 18</span>
+                            <span class="timeline-desc">Transition plan must be developed with youth</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="worker-section">
+                    <h3>Documentation Templates</h3>
+                    <p>Coming soon: Downloadable templates for case plans, home studies, and transition plans.</p>
+                </div>
+            </div>
+            
+            <!-- Settings View -->
+            <div id="settings-view" class="view">
+                <div class="view-header">
+                    <h1>Settings</h1>
+                    <p>Customize your experience</p>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Your Profile</h3>
+                    <div class="setting-item">
+                        <label for="user-name">Name (what should I call you?)</label>
+                        <input type="text" id="user-name" placeholder="Your name">
+                    </div>
+                    <div class="setting-item">
+                        <label for="user-age">Age</label>
+                        <input type="number" id="user-age" min="14" max="30" placeholder="Your age">
+                    </div>
+                    <div class="setting-item">
+                        <label for="user-state">Your State</label>
+                        <select id="user-state">
+                            <option value="">Choose a state...</option>
+                        </select>
+                    </div>
+                    <button class="save-btn" onclick="saveProfile()">Save Profile</button>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Appearance</h3>
+                    <div class="setting-item">
+                        <label>Choose a theme that feels right for you</label>
+                        <div class="theme-grid">
+                            <button class="theme-card active" data-theme="cream">
+                                <div class="theme-preview cream-preview"></div>
+                                <span>Warm Cream</span>
+                            </button>
+                            <button class="theme-card" data-theme="sunset">
+                                <div class="theme-preview sunset-preview"></div>
+                                <span>Sunset</span>
+                            </button>
+                            <button class="theme-card" data-theme="ocean">
+                                <div class="theme-preview ocean-preview"></div>
+                                <span>Ocean</span>
+                            </button>
+                            <button class="theme-card" data-theme="forest">
+                                <div class="theme-preview forest-preview"></div>
+                                <span>Forest</span>
+                            </button>
+                            <button class="theme-card" data-theme="lavender">
+                                <div class="theme-preview lavender-preview"></div>
+                                <span>Lavender</span>
+                            </button>
+                            <button class="theme-card" data-theme="night">
+                                <div class="theme-preview night-preview"></div>
+                                <span>Night</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>I am a...</h3>
+                    <div class="setting-item">
+                        <div class="role-selector">
+                            <button class="role-btn active" data-role="youth">Foster Youth</button>
+                            <button class="role-btn" data-role="parent">Prospective Parent</button>
+                            <button class="role-btn" data-role="worker">Social Worker</button>
+                        </div>
+                        <p class="role-hint">This helps HeartMatch show you the most relevant features.</p>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>AI Model</h3>
+                    <div class="setting-item">
+                        <label for="model-select">Choose AI Model (Ollama Cloud)</label>
+                        <select id="model-select">
+                            <optgroup label="Recommended">
+                                <option value="qwen3-vl:235b" selected>Qwen 3 VL 235B (Best for HeartMatch)</option>
+                                <option value="gpt-oss:120b">GPT-OSS 120B (Fast & Capable)</option>
+                                <option value="kimi-k2.5">Kimi K2.5 (Conversational)</option>
+                            </optgroup>
+                            <optgroup label="Large Models">
+                                <option value="cogito-2.1:671b">Cogito 2.1 671B</option>
+                                <option value="kimi-k2:1t">Kimi K2 1T (Largest)</option>
+                                <option value="deepseek-v3.1:671b">DeepSeek V3.1 671B</option>
+                                <option value="mistral-large-3:675b">Mistral Large 3 675B</option>
+                            </optgroup>
+                            <optgroup label="Fast Models">
+                                <option value="gpt-oss:20b">GPT-OSS 20B (Fastest)</option>
+                                <option value="gemma3:27b">Gemma 3 27B</option>
+                                <option value="qwen3-next:80b">Qwen 3 Next 80B</option>
+                            </optgroup>
+                            <optgroup label="Coding/Technical">
+                                <option value="qwen3-coder:480b">Qwen 3 Coder 480B</option>
+                                <option value="devstral-2:123b">Devstral 2 123B</option>
+                            </optgroup>
+                            <optgroup label="Other">
+                                <option value="glm-4.7">GLM 4.7</option>
+                                <option value="minimax-m2.1">MiniMax M2.1</option>
+                                <option value="deepseek-v3.2">DeepSeek V3.2</option>
+                            </optgroup>
+                        </select>
+                        <p class="role-hint">All models run on Ollama Cloud - no GPU needed.</p>
+                    </div>
+                    <div class="setting-item">
+                        <button class="test-btn" onclick="testConnection()">Test Connection</button>
+                        <span id="connection-status"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Crisis Modal -->
+    <div id="crisis-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCrisisModal()">&times;</button>
+            <h2>Crisis Resources</h2>
+            <p>If you're in immediate danger, call 911.</p>
+            
+            <div class="crisis-resources">
+                <div class="crisis-item">
+                    <h3>988 Suicide & Crisis Lifeline</h3>
+                    <p>Call or text <strong>988</strong></p>
+                    <p>24/7 mental health crisis support</p>
+                </div>
+                
+                <div class="crisis-item">
+                    <h3>National Foster Care Youth Hotline</h3>
+                    <p>Call <strong>1-800-344-6000</strong></p>
+                    <p>24/7 support specifically for foster youth</p>
+                </div>
+                
+                <div class="crisis-item">
+                    <h3>National Runaway Safeline</h3>
+                    <p>Call <strong>1-800-786-2929</strong></p>
+                    <p>Crisis support for youth</p>
+                </div>
+                
+                <div class="crisis-item">
+                    <h3>Crisis Text Line</h3>
+                    <p>Text <strong>HOME</strong> to <strong>741741</strong></p>
+                    <p>Free 24/7 text support</p>
+                </div>
+                
+                <div class="crisis-item">
+                    <h3>Covenant House</h3>
+                    <p>Call <strong>1-800-388-3888</strong></p>
+                    <p>Shelter for homeless youth</p>
+                </div>
+            </div>
+            
+            <p class="crisis-note">You are not a burden. Your life matters. These feelings can get better with support. - HeartMatch</p>
+        </div>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

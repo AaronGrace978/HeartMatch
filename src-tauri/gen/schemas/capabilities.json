@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Default capability for the main window - allows opening external links in system browser","local":true,"windows":["*"],"permissions":["core:default","shell:default"]}}
