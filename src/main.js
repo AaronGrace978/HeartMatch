@@ -1,6 +1,97 @@
 // HeartMatch - Main JavaScript
 // AI Companion for Foster Care Youth
 
+// ═══════════════════════════════════════════════
+// SPLASH SCREEN & PARTICLES
+// ═══════════════════════════════════════════════
+
+(function initSplash() {
+    const canvas = document.getElementById('splash-particles');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId;
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    class P {
+        constructor() { this.reset(); }
+        reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 0.5;
+            this.vx = (Math.random() - 0.5) * 0.3;
+            this.vy = (Math.random() - 0.5) * 0.3;
+            this.opacity = Math.random() * 0.35 + 0.05;
+        }
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(224,122,95,${this.opacity})`;
+            ctx.fill();
+        }
+    }
+
+    for (let i = 0; i < 60; i++) particles.push(new P());
+
+    function drawLines() {
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 110) {
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(224,122,95,${0.04 * (1 - dist / 110)})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        drawLines();
+        animId = requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Splash enter button
+    const enterBtn = document.getElementById('splash-enter');
+    const splash = document.getElementById('splash-screen');
+    const app = document.getElementById('app');
+
+    if (enterBtn && splash && app) {
+        enterBtn.addEventListener('click', () => {
+            splash.classList.add('fade-out');
+            app.classList.remove('app-hidden');
+            app.classList.add('app-visible');
+            setTimeout(() => {
+                splash.style.display = 'none';
+                cancelAnimationFrame(animId);
+            }, 700);
+        });
+    }
+})();
+
+// ═══════════════════════════════════════════════
+// APP STATE
+// ═══════════════════════════════════════════════
+
 // State management
 let currentState = 'MA'; // Default to Massachusetts
 let userProfile = null;
@@ -290,15 +381,123 @@ const ECHO_PROMPTS = [
     "How would things be different if you believed your needs mattered?"
 ];
 
-// Ollama API configuration
-let OLLAMA_CONFIG = {
-    // Use local proxy server to avoid CORS issues
-    host: 'http://localhost:3001',
-    model: 'gpt-oss:20b',  // Fast model - change in settings for more capable models
-    apiKey: '6f7beb8ab76848478c1ee95da0f3398f.HqTT7eryWt1Ija9x4HCYys4U'
+// ═══════════════════════════════════════════════
+// AI PROVIDER CONFIGURATION (Ollama / OpenAI / Anthropic)
+// ═══════════════════════════════════════════════
+let AI_CONFIG = {
+    provider: localStorage.getItem('aiProvider') || 'ollama',   // 'ollama' | 'openai' | 'anthropic'
+    proxyHost: 'http://localhost:3001',                          // local backend proxy
+    // Ollama
+    ollamaModel: localStorage.getItem('ollamaModel') || 'gpt-oss:20b',
+    ollamaApiKey: localStorage.getItem('ollamaApiKey') || '',
+    // OpenAI
+    openaiModel: localStorage.getItem('openaiModel') || 'gpt-5.2',
+    openaiApiKey: localStorage.getItem('openaiApiKey') || '',
+    // Anthropic
+    anthropicModel: localStorage.getItem('anthropicModel') || 'claude-opus-4-6-20260205',
+    anthropicApiKey: localStorage.getItem('anthropicApiKey') || '',
 };
 
-// Test Ollama Cloud connection via local proxy
+// Back-compat alias so existing code referencing OLLAMA_CONFIG keeps working
+const OLLAMA_CONFIG = {
+    get host() { return AI_CONFIG.proxyHost; },
+    get model() { return AI_CONFIG.ollamaModel; }
+};
+
+// ═══════════════════════════════════════════════
+// STATE ADOPTION RESOURCES (all 50 states)
+// ═══════════════════════════════════════════════
+const STATE_ADOPTION_DATA = {
+    AL: { agency:"Alabama Dept of Human Resources", phone:"1-866-472-2777", website:"https://dhr.alabama.gov/child-welfare/adoption/", process:"Orientation → TIPS-MAPP training (30 hrs) → Home study → Match → Placement → Finalization", taxCredit:"Up to $2,000 state credit + federal credit", waitingChildren:"https://www.heartgalleryalabama.com", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses up to $2,000" },
+    AK: { agency:"Alaska Office of Children's Services", phone:"1-907-465-3191", website:"https://health.alaska.gov/ocs/Pages/adoptions/default.aspx", process:"Orientation → 30-hr PATH training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    AZ: { agency:"Arizona Dept of Child Safety", phone:"1-877-543-7633", website:"https://dcs.az.gov/resources/adoption", process:"Orientation → PS-MAPP training → Home study → Match → Placement → Finalization (6 months)", taxCredit:"$3,000 state credit + federal", waitingChildren:"https://www.azheartgallery.com", subsidies:"Monthly subsidy, Medicaid, special needs services" },
+    AR: { agency:"Arkansas DCFS", phone:"1-888-736-2820", website:"https://humanservices.arkansas.gov/divisions/children-family-services/", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.projectzero.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    CA: { agency:"California Dept of Social Services", phone:"1-800-543-7487", website:"https://www.cdss.ca.gov/inforesources/adoptions", process:"Orientation → Pre-approval training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit; no state income tax credit", waitingChildren:"https://www.caladopt.org/photolisting", subsidies:"AAP subsidy, Medi-Cal, mental health services, Kin-GAP" },
+    CO: { agency:"Colorado Dept of Human Services", phone:"1-844-264-5437", website:"https://cdhs.colorado.gov/our-services/child-and-family-services/adoption", process:"Orientation → CORE training (27 hrs) → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.coheartgallery.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    CT: { agency:"Connecticut DCF", phone:"1-888-543-2378", website:"https://portal.ct.gov/dcf/Foster-Care-and-Adoption", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, HUSKY Medicaid, therapeutic services" },
+    DE: { agency:"Delaware Division of Family Services", phone:"1-302-633-2655", website:"https://kids.delaware.gov/family-services/adoption/", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    FL: { agency:"Florida Dept of Children & Families", phone:"1-866-762-2237", website:"https://www.adoptflorida.org", process:"Orientation → MAPP training (21 hrs) → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only; maintenance subsidy tax-free", waitingChildren:"https://www.adoptflorida.org/photolisting", subsidies:"Maintenance subsidy, Medicaid, college tuition waiver, non-recurring expenses" },
+    GA: { agency:"Georgia DFCS", phone:"1-877-210-5437", website:"https://dfcs.georgia.gov/services/adoption", process:"Orientation → IMPACT training → Home study → Match → Placement → Finalization", taxCredit:"$2,000 state credit + federal", waitingChildren:"https://www.adoptgeorgia.com", subsidies:"Adoption assistance, Medicaid, non-recurring expenses" },
+    HI: { agency:"Hawaii DHS Child Welfare", phone:"1-808-586-5698", website:"https://humanservices.hawaii.gov/ssd/home/child-welfare-services/", process:"Orientation → 25-hr training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    ID: { agency:"Idaho IDHW Child Welfare", phone:"1-800-926-2588", website:"https://healthandwelfare.idaho.gov/services-programs/children-families/adoption", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    IL: { agency:"Illinois DCFS", phone:"1-800-572-2390", website:"https://www.adoptillinois.org", process:"Orientation → PRIDE training (27 hrs) → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptillinois.org/photolisting", subsidies:"Adoption subsidy, Medicaid, special services, college scholarship" },
+    IN: { agency:"Indiana DCS", phone:"1-888-631-9510", website:"https://www.in.gov/dcs/adoption/", process:"Orientation → Pre-service training → Home study → Match → Placement → Finalization", taxCredit:"$1,500 state credit + federal", waitingChildren:"https://www.indianaadoptionprogram.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    IA: { agency:"Iowa DHS", phone:"1-800-243-0756", website:"https://dhs.iowa.gov/child-welfare/adoption", process:"Orientation → PS-MAPP training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.iowasai.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    KS: { agency:"Kansas DCF", phone:"1-800-432-2075", website:"https://www.dcf.ks.gov/services/PPS/Pages/Adoption.aspx", process:"Orientation → TIPS-MAPP training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptKSkids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    KY: { agency:"Kentucky CHFS", phone:"1-800-232-5437", website:"https://chfs.ky.gov/agencies/dcbs/dpp/adoption", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    LA: { agency:"Louisiana DCFS", phone:"1-888-524-3578", website:"https://www.dcfs.louisiana.gov/page/adoption", process:"Orientation → MAPP training → Home study → Match → Placement → Finalization", taxCredit:"$2,500 state credit + federal", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    ME: { agency:"Maine DHHS OCFS", phone:"1-877-505-0545", website:"https://www.maine.gov/dhhs/ocfs/adoption.shtml", process:"Orientation → CHRAFT training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, MaineCare, non-recurring expenses" },
+    MD: { agency:"Maryland DSS", phone:"1-800-332-6347", website:"https://dhs.maryland.gov/foster-care/adoption/", process:"Orientation → PRIDE training (24 hrs) → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses, tuition waiver" },
+    MA: { agency:"Massachusetts DCF", phone:"1-617-748-2000", website:"https://www.mass.gov/orgs/department-of-children-and-families", process:"Orientation → MAPP training (30 hrs) → Home study → Match → Placement → Finalization (12 months typical)", taxCredit:"Federal credit only", waitingChildren:"https://www.mareinc.org/waiting-child-profiles", subsidies:"Adoption subsidy, MassHealth, non-recurring expenses up to $2,000, tuition waiver" },
+    MI: { agency:"Michigan DHHS", phone:"1-800-589-6766", website:"https://www.michigan.gov/mdhhs/doing-business/providers/child-welfare/adoption", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"$1,200 per child state credit + federal", waitingChildren:"https://www.mare.org", subsidies:"Adoption subsidy, Medicaid, Fostering Futures Scholarship" },
+    MN: { agency:"Minnesota DHS", phone:"1-612-746-5437", website:"https://mn.gov/dhs/people-we-serve/children-and-families/services/adoption/", process:"Orientation → Training → Home study → Match → Placement → Finalization", taxCredit:"$5,000 state credit + federal (special needs)", waitingChildren:"https://www.mnadopt.org", subsidies:"Adoption subsidy, Medical Assistance, non-recurring expenses" },
+    MS: { agency:"Mississippi DCPS", phone:"1-800-821-9157", website:"https://www.mdcps.ms.gov/adoption/", process:"Orientation → TIPS-MAPP training → Home study → Match → Placement → Finalization", taxCredit:"$2,500 state credit + federal", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    MO: { agency:"Missouri DSS Children's Division", phone:"1-800-554-2222", website:"https://dss.mo.gov/cd/adoption/", process:"Orientation → STARS training → Home study → Match → Placement → Finalization", taxCredit:"$10,000 state credit + federal", waitingChildren:"https://www.adoptex.org/photolisting", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses, tuition waiver" },
+    MT: { agency:"Montana DPHHS CFSD", phone:"1-866-820-5437", website:"https://dphhs.mt.gov/cfsd/adoption", process:"Orientation → TIPS-MAPP training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    NE: { agency:"Nebraska DHHS CFS", phone:"1-800-742-7420", website:"https://dhhs.ne.gov/Pages/Adoption.aspx", process:"Orientation → TIPS-MAPP training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    NV: { agency:"Nevada DCFS", phone:"1-775-684-4400", website:"https://dcfs.nv.gov/Programs/CWS/Adoption/", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    NH: { agency:"New Hampshire DCYF", phone:"1-800-894-5533", website:"https://www.dhhs.nh.gov/dcyf/adoption/index.htm", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    NJ: { agency:"New Jersey DCF", phone:"1-800-222-0047", website:"https://www.njadopt.org", process:"Orientation → PRIDE training (27 hrs) → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.njadopt.org", subsidies:"Adoption subsidy, NJ FamilyCare, non-recurring expenses, tuition waiver" },
+    NM: { agency:"New Mexico CYFD", phone:"1-800-432-2075", website:"https://cyfd.org/adoption", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.heartgallerynm.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    NY: { agency:"New York OCFS", phone:"1-800-345-5437", website:"https://ocfs.ny.gov/adopt/", process:"Orientation → MAPP training (30 hrs) → Home study → Match → Placement → Finalization", taxCredit:"Up to $10,000 state credit + federal", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses, college support" },
+    NC: { agency:"North Carolina DSS", phone:"1-877-625-4371", website:"https://www.ncdhhs.gov/divisions/social-services/child-welfare-services/adoption-services", process:"Orientation → MAPP-GPS training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses, NC Reach scholarship" },
+    ND: { agency:"North Dakota DHHS CFS", phone:"1-800-472-2622", website:"https://www.nd.gov/dhs/services/childfamily/adoption/", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    OH: { agency:"Ohio DJFS", phone:"1-800-755-4769", website:"https://jfs.ohio.gov/adoption", process:"Orientation → Pre-service training (36 hrs) → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptohio.org/photolisting", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses, Ohio Reach" },
+    OK: { agency:"Oklahoma DHS", phone:"1-800-376-9729", website:"https://oklahoma.gov/okdhs/services/adoption.html", process:"Orientation → Training → Home study → Match → Placement → Finalization", taxCredit:"$2,000 state credit + federal", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, SoonerCare, non-recurring expenses" },
+    OR: { agency:"Oregon DHS Child Welfare", phone:"1-800-331-0503", website:"https://www.oregon.gov/odhs/adoption/Pages/default.aspx", process:"Orientation → Foundation training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Oregon Health Plan, non-recurring expenses" },
+    PA: { agency:"Pennsylvania DHS OCYF", phone:"1-800-585-7926", website:"https://www.adoptpakids.org", process:"Orientation → SWAN pre-service → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptpakids.org/photolisting", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    RI: { agency:"Rhode Island DCYF", phone:"1-401-528-3799", website:"https://dcyf.ri.gov/child-welfare/adoption", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, RIte Care, non-recurring expenses" },
+    SC: { agency:"South Carolina DSS", phone:"1-888-227-3487", website:"https://dss.sc.gov/adoption/", process:"Orientation → MAPP training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.scheartgallery.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    SD: { agency:"South Dakota DSS CPS", phone:"1-605-773-3227", website:"https://dss.sd.gov/childprotection/adoption/", process:"Orientation → Training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    TN: { agency:"Tennessee DCS", phone:"1-877-237-0004", website:"https://www.tn.gov/dcs/program-areas/adoption.html", process:"Orientation → PATH training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, TennCare, non-recurring expenses" },
+    TX: { agency:"Texas DFPS", phone:"1-800-233-3405", website:"https://www.dfps.texas.gov/Adoption_and_Foster_Care/", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only; tuition waiver", waitingChildren:"https://www.adoptchildren.org/photolisting", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses, free college tuition" },
+    UT: { agency:"Utah DCFS", phone:"1-801-538-4100", website:"https://dcfs.utah.gov/services/adoption/", process:"Orientation → Training → Home study → Match → Placement → Finalization", taxCredit:"$1,000 state credit + federal", waitingChildren:"https://www.utahadopt.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    VT: { agency:"Vermont DCF", phone:"1-800-786-5437", website:"https://dcf.vermont.gov/fsd/adoption", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Vermont Health Connect, non-recurring expenses" },
+    VA: { agency:"Virginia DSS", phone:"1-800-362-3678", website:"https://www.dss.virginia.gov/family/ap/index.cgi", process:"Orientation → PRIDE training (27 hrs) → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses, Great Expectations" },
+    WA: { agency:"Washington DCYF", phone:"1-888-543-7414", website:"https://www.dcyf.wa.gov/services/adoption", process:"Orientation → Caregiver Core training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Apple Health, Passport to College, non-recurring expenses" },
+    WV: { agency:"West Virginia DHHR BCF", phone:"1-800-642-8589", website:"https://dhhr.wv.gov/bcf/adoption/Pages/default.aspx", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    WI: { agency:"Wisconsin DCF", phone:"1-608-266-3595", website:"https://dcf.wisconsin.gov/adoption", process:"Orientation → Pre-service training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.wiadopt.com", subsidies:"Adoption subsidy, BadgerCare, non-recurring expenses" },
+    WY: { agency:"Wyoming DFS", phone:"1-307-777-6285", website:"https://dfs.wyo.gov/child-and-family-services/adoption/", process:"Orientation → Training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+    DC: { agency:"DC CFSA", phone:"1-202-442-6100", website:"https://cfsa.dc.gov/service/adoption", process:"Orientation → PRIDE training → Home study → Match → Placement → Finalization", taxCredit:"Federal credit only", waitingChildren:"https://www.adoptuskids.org", subsidies:"Adoption subsidy, Medicaid, non-recurring expenses" },
+};
+
+// Save AI provider settings to localStorage
+function saveAISettings() {
+    const provider = document.getElementById('ai-provider')?.value || 'ollama';
+    AI_CONFIG.provider = provider;
+    localStorage.setItem('aiProvider', provider);
+    
+    // Ollama
+    const ollamaModel = document.getElementById('model-select')?.value;
+    if (ollamaModel) { AI_CONFIG.ollamaModel = ollamaModel; localStorage.setItem('ollamaModel', ollamaModel); }
+    const ollamaKey = document.getElementById('ollama-api-key')?.value || '';
+    AI_CONFIG.ollamaApiKey = ollamaKey; localStorage.setItem('ollamaApiKey', ollamaKey);
+    
+    // OpenAI
+    const openaiModel = document.getElementById('openai-model')?.value;
+    if (openaiModel) { AI_CONFIG.openaiModel = openaiModel; localStorage.setItem('openaiModel', openaiModel); }
+    const openaiKey = document.getElementById('openai-api-key')?.value || '';
+    AI_CONFIG.openaiApiKey = openaiKey; localStorage.setItem('openaiApiKey', openaiKey);
+    
+    // Anthropic
+    const anthropicModel = document.getElementById('anthropic-model')?.value;
+    if (anthropicModel) { AI_CONFIG.anthropicModel = anthropicModel; localStorage.setItem('anthropicModel', anthropicModel); }
+    const anthropicKey = document.getElementById('anthropic-api-key')?.value || '';
+    AI_CONFIG.anthropicApiKey = anthropicKey; localStorage.setItem('anthropicApiKey', anthropicKey);
+    
+    // Update UI visibility
+    updateProviderUI();
+}
+
+// Toggle which provider config section is visible
+function updateProviderUI() {
+    const provider = AI_CONFIG.provider;
+    document.querySelectorAll('.provider-config').forEach(el => {
+        el.style.display = el.dataset.provider === provider ? 'block' : 'none';
+    });
+}
+
+// Test connection for the current AI provider
 async function testConnection() {
     const statusEl = document.getElementById('connection-status');
     const testBtn = document.querySelector('.test-btn');
@@ -307,45 +506,69 @@ async function testConnection() {
     statusEl.className = 'loading';
     testBtn.disabled = true;
     
+    // Save settings before testing
+    saveAISettings();
+    const provider = AI_CONFIG.provider;
+    
     try {
-        // First check if backend server is running
-        const healthCheck = await fetch(`${OLLAMA_CONFIG.host}/health`).catch(() => null);
-        
-        if (!healthCheck || !healthCheck.ok) {
-            statusEl.textContent = '✗ Backend server not running. Run: npm run dev';
-            statusEl.className = 'error';
-            testBtn.disabled = false;
-            return;
-        }
-        
-        const response = await fetch(`${OLLAMA_CONFIG.host}/api/chat`, {
+        if (provider === 'openai') {
+            // Test OpenAI directly
+            if (!AI_CONFIG.openaiApiKey) { throw new Error('OpenAI API key is required'); }
+            const res = await fetch('https://api.openai.com/v1/models', {
+                headers: { 'Authorization': `Bearer ${AI_CONFIG.openaiApiKey}` }
+            });
+            if (res.ok) {
+                statusEl.textContent = `✓ OpenAI connected! Model: ${AI_CONFIG.openaiModel}`;
+                statusEl.className = 'success';
+            } else {
+                const e = await res.json().catch(()=>({}));
+                throw new Error(e.error?.message || `OpenAI error ${res.status}`);
+            }
+        } else if (provider === 'anthropic') {
+            // Test Anthropic via proxy
+            if (!AI_CONFIG.anthropicApiKey) { throw new Error('Anthropic API key is required'); }
+            const healthCheck = await fetch(`${AI_CONFIG.proxyHost}/health`).catch(() => null);
+            if (!healthCheck || !healthCheck.ok) { throw new Error('Backend server not running. Run: npm run dev'); }
+            const res = await fetch(`${AI_CONFIG.proxyHost}/api/anthropic`, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+                headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                model: OLLAMA_CONFIG.model,
-                messages: [
-                    { role: 'user', content: 'Say "HeartMatch connected!" in exactly those words.' }
-                ],
+                    apiKey: AI_CONFIG.anthropicApiKey,
+                    model: AI_CONFIG.anthropicModel,
+                    system: 'You are a test.',
+                    messages: [{ role: 'user', content: 'Say "HeartMatch connected!" in exactly those words.' }]
+                })
+            });
+            if (res.ok) {
+                statusEl.textContent = `✓ Anthropic connected! Model: ${AI_CONFIG.anthropicModel}`;
+                statusEl.className = 'success';
+            } else {
+                const e = await res.json().catch(()=>({}));
+                throw new Error(e.error || `Anthropic error ${res.status}`);
+            }
+        } else {
+            // Ollama (default)
+            const healthCheck = await fetch(`${AI_CONFIG.proxyHost}/health`).catch(() => null);
+            if (!healthCheck || !healthCheck.ok) { throw new Error('Backend server not running. Run: npm run dev'); }
+            const response = await fetch(`${AI_CONFIG.proxyHost}/api/chat`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    model: AI_CONFIG.ollamaModel,
+                    messages: [{ role: 'user', content: 'Say "HeartMatch connected!" in exactly those words.' }],
                 stream: false
             })
         });
-        
         if (response.ok) {
-            const data = await response.json();
-            const reply = data.message?.content || 'Connected!';
-            statusEl.textContent = `✓ Connected! Model: ${OLLAMA_CONFIG.model}`;
+                statusEl.textContent = `✓ Ollama connected! Model: ${AI_CONFIG.ollamaModel}`;
             statusEl.className = 'success';
-            console.log('Ollama response:', reply);
         } else {
             const errorData = await response.json().catch(() => ({}));
-            statusEl.textContent = `✗ Error: ${response.status} - ${errorData.error || 'Unknown error'}`;
-            statusEl.className = 'error';
-            console.error('API Error:', response.status, errorData);
+                throw new Error(errorData.error || `Ollama error ${response.status}`);
+            }
         }
     } catch (error) {
-        statusEl.textContent = `✗ Connection failed: ${error.message}. Is the server running?`;
+        statusEl.textContent = `✗ ${error.message}`;
         statusEl.className = 'error';
         console.error('Connection error:', error);
     }
@@ -355,18 +578,55 @@ async function testConnection() {
 
 // Update model selection
 function setupModelSelector() {
+    // Restore saved provider selection
+    const savedProvider = AI_CONFIG.provider;
+    const providerInput = document.getElementById('ai-provider');
+    if (providerInput) providerInput.value = savedProvider;
+    
+    // Highlight the correct provider button
+    document.querySelectorAll('.provider-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.provider === savedProvider);
+    });
+    
+    // Show the right config section
+    updateProviderUI();
+    
+    // Restore Ollama model
     const modelSelect = document.getElementById('model-select');
     if (modelSelect) {
-        // Load saved model
-        const savedModel = localStorage.getItem('ollamaModel') || 'qwen3-vl:235b-cloud';
-        modelSelect.value = savedModel;
-        OLLAMA_CONFIG.model = savedModel;
-        
-        modelSelect.addEventListener('change', (e) => {
-            OLLAMA_CONFIG.model = e.target.value;
-            localStorage.setItem('ollamaModel', e.target.value);
-            document.getElementById('connection-status').textContent = '';
-        });
+        modelSelect.value = AI_CONFIG.ollamaModel;
+        modelSelect.addEventListener('change', () => saveAISettings());
+    }
+    
+    // Restore Ollama API key
+    const ollamaKeyInput = document.getElementById('ollama-api-key');
+    if (ollamaKeyInput) {
+        ollamaKeyInput.value = AI_CONFIG.ollamaApiKey;
+        ollamaKeyInput.addEventListener('change', () => saveAISettings());
+    }
+    
+    // Restore OpenAI
+    const openaiModelSelect = document.getElementById('openai-model');
+    if (openaiModelSelect) {
+        openaiModelSelect.value = AI_CONFIG.openaiModel;
+        openaiModelSelect.addEventListener('change', () => saveAISettings());
+    }
+    const openaiKeyInput = document.getElementById('openai-api-key');
+    if (openaiKeyInput) {
+        openaiKeyInput.value = AI_CONFIG.openaiApiKey;
+        openaiKeyInput.addEventListener('change', () => saveAISettings());
+    }
+    
+    // Restore Anthropic
+    const anthropicModelSelect = document.getElementById('anthropic-model');
+    if (anthropicModelSelect) {
+        anthropicModelSelect.value = AI_CONFIG.anthropicModel;
+        anthropicModelSelect.addEventListener('change', () => saveAISettings());
+    }
+    const anthropicKeyInput = document.getElementById('anthropic-api-key');
+    if (anthropicKeyInput) {
+        anthropicKeyInput.value = AI_CONFIG.anthropicApiKey;
+        anthropicKeyInput.addEventListener('change', () => saveAISettings());
     }
 }
 
@@ -622,8 +882,8 @@ function loadStateInfo(stateCode) {
     const state = US_STATES.find(s => s.code === stateCode);
     if (!state) return;
     
-    // In a real app, this would come from the Tauri backend
-    // For now, we'll show a template with the state name
+    const adopt = STATE_ADOPTION_DATA[stateCode] || {};
+    
     details.innerHTML = `
         <div class="state-card">
             <h2>${state.name} Foster Care Resources</h2>
@@ -668,10 +928,59 @@ function loadStateInfo(stateCode) {
             </div>
         </div>
         
+        ${adopt.agency ? `
+        <div class="state-card adoption-card">
+            <div class="adoption-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" width="28" height="28"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <h2>${state.name} Adoption Resources</h2>
+            </div>
+            
+            <div class="adoption-info-grid">
+                <div class="adopt-info-item">
+                    <div class="adopt-label">Lead Agency</div>
+                    <div class="adopt-value">${adopt.agency}</div>
+                </div>
+                <div class="adopt-info-item">
+                    <div class="adopt-label">Phone</div>
+                    <div class="adopt-value"><a href="tel:${adopt.phone.replace(/\D/g,'')}" class="adopt-link">${adopt.phone}</a></div>
+                </div>
+                <div class="adopt-info-item">
+                    <div class="adopt-label">Tax Credits</div>
+                    <div class="adopt-value highlight">${adopt.taxCredit}</div>
+                </div>
+                <div class="adopt-info-item">
+                    <div class="adopt-label">Financial Subsidies</div>
+                    <div class="adopt-value">${adopt.subsidies}</div>
+                </div>
+            </div>
+            
+            <h3>Adoption Process in ${state.name}</h3>
+            <div class="adoption-process">
+                ${adopt.process.split(' → ').map((step, i) => `
+                    <div class="process-step">
+                        <div class="step-number">${i + 1}</div>
+                        <div class="step-label">${step}</div>
+                    </div>
+                `).join('<div class="step-arrow">→</div>')}
+            </div>
+            
+            <div class="adoption-links">
+                <a href="${adopt.website}" class="resource-link adopt-btn" onclick="openExternalLink(event, '${adopt.website}')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                    State Adoption Website
+                </a>
+                <a href="${adopt.waitingChildren}" class="resource-link adopt-btn adopt-btn-secondary" onclick="openExternalLink(event, '${adopt.waitingChildren}')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    View Waiting Children
+                </a>
+            </div>
+        </div>
+        ` : ''}
+        
         <div class="state-card">
             <h3>Contact Information</h3>
             <p>For specific questions about ${state.name}'s foster care programs, contact your local Department of Children and Family Services or equivalent agency.</p>
-            <p><strong>Tip:</strong> Ask Prime in the chat for specific resources and contact information for ${state.name}.</p>
+            <p><strong>Tip:</strong> Ask Heart in the chat for specific resources and contact information for ${state.name}.</p>
         </div>
     `;
 }
@@ -693,8 +1002,8 @@ async function sendMessage() {
     // Add to conversation history
     conversationHistory.push({ role: 'user', content: message });
     
-    // Show loading state
-    const loadingId = addMessageToChat('assistant', '<span class="loading">Thinking</span>');
+    // Show loading state with bouncing dots
+    const loadingId = addMessageToChat('assistant', '<div class="typing-indicator"><span></span><span></span><span></span></div>');
     
     try {
         // Get AI response
@@ -769,18 +1078,69 @@ async function getAIResponse(message) {
         }
     }
     
-    // Call via local proxy server to avoid CORS
+    const provider = AI_CONFIG.provider;
+    
+    // ─── OPENAI (direct from browser – CORS-friendly) ───
+    if (provider === 'openai' && AI_CONFIG.openaiApiKey) {
+        try {
+            const res = await fetch('https://api.openai.com/v1/chat/completions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${AI_CONFIG.openaiApiKey}` },
+                body: JSON.stringify({
+                    model: AI_CONFIG.openaiModel,
+                    messages: [
+                        { role: 'system', content: systemPrompt },
+                        ...conversationHistory.slice(-10),
+                        { role: 'user', content: message }
+                    ]
+                })
+            });
+            if (!res.ok) { const e = await res.json().catch(()=>({})); throw new Error(e.error?.message || `OpenAI error ${res.status}`); }
+            const data = await res.json();
+            return data.choices?.[0]?.message?.content || "I'm here for you.";
+        } catch (err) {
+            console.error('OpenAI call failed:', err);
+            return getFallbackResponse(message);
+        }
+    }
+    
+    // ─── ANTHROPIC (via local proxy to avoid CORS) ───
+    if (provider === 'anthropic' && AI_CONFIG.anthropicApiKey) {
+        try {
+            const res = await fetch(`${AI_CONFIG.proxyHost}/api/anthropic`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    apiKey: AI_CONFIG.anthropicApiKey,
+                    model: AI_CONFIG.anthropicModel,
+                    system: systemPrompt,
+                    messages: [
+                        ...conversationHistory.slice(-10).map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content })),
+                        { role: 'user', content: message }
+                    ]
+                })
+            });
+            if (!res.ok) { const e = await res.json().catch(()=>({})); throw new Error(e.error || `Anthropic error ${res.status}`); }
+            const data = await res.json();
+            return data.content?.[0]?.text || data.message?.content || "I'm here for you.";
+        } catch (err) {
+            console.error('Anthropic call failed:', err);
+            return getFallbackResponse(message);
+        }
+    }
+    
+    // ─── OLLAMA (via local proxy – default) ───
     try {
-        const response = await fetch(`${OLLAMA_CONFIG.host}/api/chat`, {
+        const response = await fetch(`${AI_CONFIG.proxyHost}/api/chat`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                model: OLLAMA_CONFIG.model,
+                model: AI_CONFIG.ollamaModel,
                 messages: [
                     { role: 'system', content: systemPrompt },
-                    ...conversationHistory.slice(-10), // Last 10 messages for context
+                    ...conversationHistory.slice(-10),
                     { role: 'user', content: message }
                 ],
                 stream: false
@@ -797,7 +1157,6 @@ async function getAIResponse(message) {
         
     } catch (error) {
         console.error('API call failed:', error);
-        // Return a helpful fallback response
         return getFallbackResponse(message);
     }
 }
@@ -1067,7 +1426,7 @@ window.saveProfile = function() {
     currentState = userProfile.state;
     localStorage.setItem('fostercare_profile', JSON.stringify(userProfile));
     
-    alert('Profile saved! Prime will remember you.');
+    alert('Profile saved! Heart will remember you.');
 };
 
 // Laws functionality
@@ -1342,3 +1701,5 @@ window.switchToView = switchToView;
 window.showTimelines = showTimelines;
 window.submitFamilyInterest = submitFamilyInterest;
 window.testConnection = testConnection;
+window.saveAISettings = saveAISettings;
+window.updateProviderUI = updateProviderUI;

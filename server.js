@@ -70,6 +70,44 @@ app.get('/api/tags', async (req, res) => {
     }
 });
 
+// ═══════════════════════════════════════════════
+// Anthropic proxy (needed because Anthropic API
+// doesn't send CORS headers for browser requests)
+// ═══════════════════════════════════════════════
+app.post('/api/anthropic', async (req, res) => {
+    const { apiKey, model, system, messages } = req.body;
+    if (!apiKey) {
+        return res.status(400).json({ error: 'Anthropic API key is required' });
+    }
+    try {
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-api-key': apiKey,
+                'anthropic-version': '2023-06-01'
+            },
+            body: JSON.stringify({
+                model: model || 'claude-sonnet-4-20250514',
+                max_tokens: 2048,
+                system: system || '',
+                messages: messages || []
+            })
+        });
+        
+        if (!response.ok) {
+            const errorText = await response.text();
+            return res.status(response.status).json({ error: errorText });
+        }
+        
+        const data = await response.json();
+        res.json(data);
+    } catch (error) {
+        console.error('Anthropic proxy error:', error);
+        res.status(500).json({ error: error.message });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`
 ╔═══════════════════════════════════════════════════╗

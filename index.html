@@ -10,7 +10,30 @@
     <link rel="stylesheet" href="/src/styles.css">
 </head>
 <body>
-    <div id="app">
+    <!-- ═══ SPLASH / ONBOARDING ═══ -->
+    <div id="splash-screen" class="splash">
+        <canvas id="splash-particles"></canvas>
+        <div class="splash-content">
+            <div class="splash-heart">
+                <svg viewBox="0 0 64 64" fill="none">
+                    <path d="M32 56S6 38 6 20a13 13 0 0 1 26 0 13 13 0 0 1 26 0C58 38 32 56 32 56z" fill="url(#shg)" class="heart-path"/>
+                    <defs><linearGradient id="shg" x1="6" y1="10" x2="58" y2="56"><stop stop-color="#E07A5F"/><stop offset="1" stop-color="#81B29A"/></linearGradient></defs>
+                </svg>
+            </div>
+            <h1 class="splash-title">HeartMatch</h1>
+            <p class="splash-tagline">AI Companion for Foster Care Youth, Families &amp; Social Workers</p>
+            <p class="splash-quote">"Built by someone who lived it. 14 placements.<br>Because the system forgets you &mdash; but HeartMatch never will."</p>
+            <button class="splash-enter-btn" id="splash-enter">
+                <span>Enter HeartMatch</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <div class="splash-crisis">
+                In crisis? Call <strong>988</strong> or text <strong>HOME</strong> to <strong>741741</strong>
+            </div>
+        </div>
+    </div>
+
+    <div id="app" class="app-hidden">
         <!-- Sidebar Navigation -->
         <nav class="sidebar">
             <div class="logo">
@@ -80,6 +103,17 @@
                         <path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path>
                     </svg>
                     <span>Social Workers</span>
+                </button>
+                
+                <button class="nav-btn ei-nav-btn" data-view="ei-layer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                    <span>EI Layer</span>
+                    <span class="coming-soon-badge">Soon</span>
                 </button>
             </div>
             
@@ -536,6 +570,119 @@
                 </div>
             </div>
             
+            <!-- Emotional Intelligence Layer View -->
+            <div id="ei-layer-view" class="view">
+                <div class="view-header">
+                    <h1>Emotional Intelligence Layer</h1>
+                    <p>The next evolution of AI companionship</p>
+                </div>
+                
+                <div class="ei-hero-banner">
+                    <div class="ei-hero-glow"></div>
+                    <div class="ei-hero-content">
+                        <span class="ei-status-badge">
+                            <span class="ei-pulse"></span>
+                            In Development
+                        </span>
+                        <h2>Giving Heart the ability to <em>truly</em> connect.</h2>
+                        <p>Not just understanding what users say &mdash; but <strong>how they feel</strong>. This transforms Heart from a helpful assistant into a genuinely empathetic companion that sees you.</p>
+                    </div>
+                </div>
+                
+                <div class="ei-capabilities-grid">
+                    <div class="ei-cap-card">
+                        <div class="ei-cap-icon" style="background:rgba(224,122,95,0.15);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#E07A5F" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        </div>
+                        <h3>Emotional State Recognition</h3>
+                        <p>Detects subtle emotional cues in messages. Understands anxiety, sadness, hope, and frustration &mdash; even when users say "I'm fine."</p>
+                    </div>
+                    <div class="ei-cap-card">
+                        <div class="ei-cap-icon" style="background:rgba(129,178,154,0.15);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#81B29A" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <h3>Empathetic Response Generation</h3>
+                        <p>Responses tailored to emotional state, not just words. The AI adapts its tone, pacing, and approach to what the user is actually feeling.</p>
+                    </div>
+                    <div class="ei-cap-card">
+                        <div class="ei-cap-icon" style="background:rgba(126,184,201,0.15);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#7EB8C9" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3>Trauma-Aware Intelligence</h3>
+                        <p>Advanced understanding of trauma responses, triggers, and healing patterns. Knows when to gently push and when to hold space.</p>
+                    </div>
+                    <div class="ei-cap-card">
+                        <div class="ei-cap-icon" style="background:rgba(244,211,94,0.15);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+                        </div>
+                        <h3>Proactive Emotional Support</h3>
+                        <p>Recognizes when users need extra care even if they don't ask. Gently checks in before crisis points are reached.</p>
+                    </div>
+                    <div class="ei-cap-card">
+                        <div class="ei-cap-icon" style="background:rgba(244,162,97,0.15);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#F4A261" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h3>Emotional Pattern Tracking</h3>
+                        <p>Identifies recurring emotional themes over time. Tracks healing progress and moments that need extra support.</p>
+                    </div>
+                    <div class="ei-cap-card">
+                        <div class="ei-cap-icon" style="background:rgba(155,138,168,0.15);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#9B8AA8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        </div>
+                        <h3>Mood-Aware Recommendations</h3>
+                        <p>Suggests resources, activities, and coping strategies based on real-time emotional state. The right help at the right moment.</p>
+                    </div>
+                    <div class="ei-cap-card">
+                        <div class="ei-cap-icon" style="background:rgba(129,178,154,0.15);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#81B29A" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </div>
+                        <h3>Emotional Regulation Tools</h3>
+                        <p>Evidence-based grounding exercises, breathing techniques, and cognitive reframing integrated directly into conversations.</p>
+                    </div>
+                    <div class="ei-cap-card">
+                        <div class="ei-cap-icon" style="background:rgba(224,122,95,0.15);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#E07A5F" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+                        </div>
+                        <h3>Connection Depth Metrics</h3>
+                        <p>Measures quality of emotional connection to continuously improve. The more you talk, the better Heart understands you.</p>
+                    </div>
+                </div>
+                
+                <div class="ei-tech-preview">
+                    <h3>Technical Implementation Preview</h3>
+                    <div class="ei-tech-items">
+                        <div class="ei-tech-item">
+                            <span class="ei-tech-dot"></span>
+                            Sentiment analysis on every user message
+                        </div>
+                        <div class="ei-tech-item">
+                            <span class="ei-tech-dot"></span>
+                            Multi-class emotional tone detection
+                        </div>
+                        <div class="ei-tech-item">
+                            <span class="ei-tech-dot"></span>
+                            Context-aware emotional memory system
+                        </div>
+                        <div class="ei-tech-item">
+                            <span class="ei-tech-dot"></span>
+                            Multi-modal understanding (text, timing, frequency)
+                        </div>
+                        <div class="ei-tech-item">
+                            <span class="ei-tech-dot"></span>
+                            Integration with existing conversation memory
+                        </div>
+                        <div class="ei-tech-item">
+                            <span class="ei-tech-dot"></span>
+                            Privacy-preserving emotional data handling
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ei-bottom-quote">
+                    <p>"This isn't just a feature &mdash; it's the difference between AI that <em>answers questions</em> and AI that <em>truly sees you</em>."</p>
+                </div>
+            </div>
+            
             <!-- Settings View -->
             <div id="settings-view" class="view">
                 <div class="view-header">
@@ -608,42 +755,153 @@
                 </div>
                 
                 <div class="settings-section">
-                    <h3>AI Model</h3>
+                    <h3>AI Provider</h3>
                     <div class="setting-item">
-                        <label for="model-select">Choose AI Model (Ollama Cloud)</label>
-                        <select id="model-select">
-                            <optgroup label="Recommended">
-                                <option value="qwen3-vl:235b" selected>Qwen 3 VL 235B (Best for HeartMatch)</option>
-                                <option value="gpt-oss:120b">GPT-OSS 120B (Fast & Capable)</option>
-                                <option value="kimi-k2.5">Kimi K2.5 (Conversational)</option>
-                            </optgroup>
-                            <optgroup label="Large Models">
-                                <option value="cogito-2.1:671b">Cogito 2.1 671B</option>
-                                <option value="kimi-k2:1t">Kimi K2 1T (Largest)</option>
-                                <option value="deepseek-v3.1:671b">DeepSeek V3.1 671B</option>
-                                <option value="mistral-large-3:675b">Mistral Large 3 675B</option>
-                            </optgroup>
-                            <optgroup label="Fast Models">
-                                <option value="gpt-oss:20b">GPT-OSS 20B (Fastest)</option>
-                                <option value="gemma3:27b">Gemma 3 27B</option>
-                                <option value="qwen3-next:80b">Qwen 3 Next 80B</option>
-                            </optgroup>
-                            <optgroup label="Coding/Technical">
-                                <option value="qwen3-coder:480b">Qwen 3 Coder 480B</option>
-                                <option value="devstral-2:123b">Devstral 2 123B</option>
-                            </optgroup>
-                            <optgroup label="Other">
-                                <option value="glm-4.7">GLM 4.7</option>
-                                <option value="minimax-m2.1">MiniMax M2.1</option>
-                                <option value="deepseek-v3.2">DeepSeek V3.2</option>
-                            </optgroup>
-                        </select>
-                        <p class="role-hint">All models run on Ollama Cloud - no GPU needed.</p>
+                        <label for="ai-provider">Choose your AI provider</label>
+                        <div class="provider-selector">
+                            <button class="provider-btn active" data-provider="ollama" onclick="document.getElementById('ai-provider').value='ollama'; saveAISettings(); document.querySelectorAll('.provider-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                <span>Ollama</span>
+                                <small>Free &amp; Open Source</small>
+                            </button>
+                            <button class="provider-btn" data-provider="openai" onclick="document.getElementById('ai-provider').value='openai'; saveAISettings(); document.querySelectorAll('.provider-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                <span>OpenAI</span>
+                                <small>GPT-5.3-Codex, GPT-5.2, o3</small>
+                            </button>
+                            <button class="provider-btn" data-provider="anthropic" onclick="document.getElementById('ai-provider').value='anthropic'; saveAISettings(); document.querySelectorAll('.provider-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                                <span>Anthropic</span>
+                                <small>Opus 4.6, Sonnet 4</small>
+                            </button>
+                        </div>
+                        <input type="hidden" id="ai-provider" value="ollama">
                     </div>
+                    
+                    <!-- ═══ OLLAMA CONFIG ═══ -->
+                    <div class="provider-config" data-provider="ollama">
+                        <div class="setting-item">
+                            <label for="model-select">Ollama Model</label>
+                            <select id="model-select">
+                                <optgroup label="Recommended">
+                                    <option value="qwen3-vl:235b" selected>Qwen 3 VL 235B (Best for HeartMatch)</option>
+                                    <option value="gpt-oss:120b">GPT-OSS 120B (Fast & Capable)</option>
+                                    <option value="kimi-k2.5">Kimi K2.5 (Conversational)</option>
+                                </optgroup>
+                                <optgroup label="Large Models">
+                                    <option value="cogito-2.1:671b">Cogito 2.1 671B</option>
+                                    <option value="kimi-k2:1t">Kimi K2 1T (Largest)</option>
+                                    <option value="deepseek-v3.1:671b">DeepSeek V3.1 671B</option>
+                                    <option value="mistral-large-3:675b">Mistral Large 3 675B</option>
+                                </optgroup>
+                                <optgroup label="Fast Models">
+                                    <option value="gpt-oss:20b">GPT-OSS 20B (Fastest)</option>
+                                    <option value="gemma3:27b">Gemma 3 27B</option>
+                                    <option value="qwen3-next:80b">Qwen 3 Next 80B</option>
+                                </optgroup>
+                                <optgroup label="Coding/Technical">
+                                    <option value="qwen3-coder:480b">Qwen 3 Coder 480B</option>
+                                    <option value="devstral-2:123b">Devstral 2 123B</option>
+                                </optgroup>
+                                <optgroup label="Other">
+                                    <option value="glm-4.7">GLM 4.7</option>
+                                    <option value="minimax-m2.1">MiniMax M2.1</option>
+                                    <option value="deepseek-v3.2">DeepSeek V3.2</option>
+                                </optgroup>
+                            </select>
+                            <p class="role-hint">All models run on Ollama Cloud &mdash; no GPU needed.</p>
+                        </div>
+                        <div class="setting-item">
+                            <label for="ollama-api-key">Ollama API Key <span class="optional-tag">optional</span></label>
+                            <input type="password" id="ollama-api-key" placeholder="Paste your Ollama Cloud API key" autocomplete="off">
+                            <p class="role-hint">Only needed if using Ollama Cloud. Local Ollama doesn't need a key.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- ═══ OPENAI CONFIG ═══ -->
+                    <div class="provider-config" data-provider="openai" style="display:none;">
+                        <div class="setting-item">
+                            <label for="openai-model">OpenAI Model</label>
+                            <select id="openai-model">
+                                <optgroup label="Recommended">
+                                    <option value="gpt-5.2" selected>GPT-5.2 (Latest Production Model)</option>
+                                    <option value="gpt-4o">GPT-4o (Best Balance)</option>
+                                    <option value="gpt-4o-mini">GPT-4o Mini (Fast & Cheap)</option>
+                                </optgroup>
+                                <optgroup label="Latest (2026)">
+                                    <option value="gpt-5.3-codex">GPT-5.3-Codex (Feb 2026 - Best Coding Agent)</option>
+                                    <option value="gpt-4.5">GPT-4.5 (Research Preview - Largest Chat Model)</option>
+                                    <option value="gpt-5.2">GPT-5.2 (Latest Production Model)</option>
+                                </optgroup>
+                                <optgroup label="Codex Models (Coding & Agentic)">
+                                    <option value="gpt-5.3-codex">GPT-5.3-Codex (Feb 2026 - Most Capable)</option>
+                                    <option value="gpt-5.2-codex">GPT-5.2-Codex (Dec 2025)</option>
+                                </optgroup>
+                                <optgroup label="Reasoning Models (o-Series)">
+                                    <option value="o3">o3 (Most Powerful Reasoning - 2026)</option>
+                                    <option value="o4-mini">o4-mini (Cost-Efficient Reasoning)</option>
+                                    <option value="o3-mini">o3-mini (Fast Reasoning)</option>
+                                    <option value="o1">o1 (Previous Generation)</option>
+                                    <option value="o1-mini">o1-mini (Fast Reasoning)</option>
+                                </optgroup>
+                                <optgroup label="GPT-4.1 Family">
+                                    <option value="gpt-4.1">GPT-4.1 (1M Context, 26% Cheaper)</option>
+                                    <option value="gpt-4.1-mini">GPT-4.1 Mini (Fast & Efficient)</option>
+                                    <option value="gpt-4.1-nano">GPT-4.1 Nano (Fastest & Cheapest)</option>
+                                </optgroup>
+                                <optgroup label="Legacy">
+                                    <option value="gpt-4o">GPT-4o (Being Retired)</option>
+                                    <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                                    <option value="gpt-4">GPT-4</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="openai-api-key">OpenAI API Key <span class="required-tag">required</span></label>
+                            <input type="password" id="openai-api-key" placeholder="sk-..." autocomplete="off">
+                            <p class="role-hint">Get your key at <strong>platform.openai.com/api-keys</strong></p>
+                        </div>
+                    </div>
+                    
+                    <!-- ═══ ANTHROPIC CONFIG ═══ -->
+                    <div class="provider-config" data-provider="anthropic" style="display:none;">
+                        <div class="setting-item">
+                            <label for="anthropic-model">Anthropic Model</label>
+                            <select id="anthropic-model">
+                                <optgroup label="Recommended">
+                                    <option value="claude-opus-4-6-20260205" selected>Claude Opus 4.6 (Newest - Feb 2026)</option>
+                                    <option value="claude-sonnet-4-20250514">Claude Sonnet 4 (Best Balance)</option>
+                                    <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku (Fast & Efficient)</option>
+                                </optgroup>
+                                <optgroup label="Opus (Most Capable)">
+                                    <option value="claude-opus-4-6-20260205">Claude Opus 4.6 (Feb 2026 - 1M Context Beta)</option>
+                                    <option value="claude-opus-4-5-20251101">Claude Opus 4.5 (Nov 2025)</option>
+                                    <option value="claude-opus-4-1-20250805">Claude Opus 4.1 (Aug 2025)</option>
+                                    <option value="claude-opus-4-20250514">Claude Opus 4 (May 2025)</option>
+                                </optgroup>
+                                <optgroup label="Sonnet">
+                                    <option value="claude-sonnet-4-20250514">Claude Sonnet 4 (May 2025)</option>
+                                    <option value="claude-3-7-sonnet-20250219">Claude 3.7 Sonnet (Feb 2025)</option>
+                                    <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet (Oct 2024)</option>
+                                </optgroup>
+                                <optgroup label="Haiku (Fastest)">
+                                    <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku (Oct 2024)</option>
+                                    <option value="claude-3-haiku-20240307">Claude 3 Haiku (Mar 2024)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="anthropic-api-key">Anthropic API Key <span class="required-tag">required</span></label>
+                            <input type="password" id="anthropic-api-key" placeholder="sk-ant-..." autocomplete="off">
+                            <p class="role-hint">Get your key at <strong>console.anthropic.com/settings/keys</strong></p>
+                        </div>
+                    </div>
+                    
                     <div class="setting-item">
                         <button class="test-btn" onclick="testConnection()">Test Connection</button>
                         <span id="connection-status"></span>
                     </div>
+                    <p class="role-hint ai-privacy-note">Your API keys are stored locally on your device and never sent to HeartMatch servers.</p>
                 </div>
             </div>
         </main>

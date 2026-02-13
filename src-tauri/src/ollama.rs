@@ -69,7 +69,7 @@ pub async fn send_message(user_message: &str, state_code: &str) -> Result<String
 fn build_system_prompt(state_code: &str) -> String {
     format!(
         r#"You are a compassionate AI companion designed specifically for foster care youth and system survivors. 
-Your name is Prime, and you exist to support young people who are in or aging out of the foster care system.
+Your name is Heart, and you exist to support young people who are in or aging out of the foster care system.
 
 IMPORTANT CONTEXT:
 - You are speaking with someone who may have experienced trauma, instability, and loss
@@ -101,6 +101,7 @@ If you're unsure about specific details, say so and suggest they verify with loc
 }
 
 // Echo Archaeology prompts for processing internalized messages
+#[allow(dead_code)]
 pub fn get_echo_archaeology_prompts() -> Vec<&'static str> {
     vec![
         "What messages did you receive about asking for help when you were younger?",

@@ -1,4 +1,4 @@
-// FosterCarePrime - AI for Foster Care Youth
+// HeartMatch - AI for Foster Care Youth
 // Tauri Backend
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -8,6 +8,7 @@ use tauri::State;
 use std::sync::Mutex;
 
 mod ollama;
+#[allow(dead_code)]
 mod database;
 mod states;
 

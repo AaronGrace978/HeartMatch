@@ -1,5 +1,6 @@
-// Database module for FosterCarePrime
+// Database module for HeartMatch
 // Handles persistent storage of user data, conversations, and memories
+// These functions are prepared for future integration.
 
 use rusqlite::{Connection, Result};
 use serde::{Deserialize, Serialize};
