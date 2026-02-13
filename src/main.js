@@ -674,6 +674,9 @@ function initializeApp() {
     
     // Auto-resize chat input
     setupChatInput();
+    
+    // Initialize Bridge Connection
+    initBridge();
 }
 
 function populateStateSelectors() {
@@ -1692,6 +1695,599 @@ function loadInternationalLaws() {
     `;
 }
 
+// ═══════════════════════════════════════════════
+// BRIDGE CONNECTION - Facilitated Parent/Child Notes
+// ═══════════════════════════════════════════════
+
+// Bridge data stored in localStorage
+let bridgeConnections = [];   // { id, parentName, childName, socialWorker, status, createdAt, matchNotes }
+let bridgeNotes = [];         // { id, connectionId, from, fromRole, text, status, createdAt, reviewedBy, reviewedAt, flagReason }
+let bridgeRequests = [];      // { id, role, name, about, lookingFor, status, createdAt }
+
+function loadBridgeData() {
+    try {
+        bridgeConnections = JSON.parse(localStorage.getItem('heartmatch_bridge_connections') || '[]');
+        bridgeNotes = JSON.parse(localStorage.getItem('heartmatch_bridge_notes') || '[]');
+        bridgeRequests = JSON.parse(localStorage.getItem('heartmatch_bridge_requests') || '[]');
+    } catch (e) {
+        console.error('Error loading bridge data:', e);
+        bridgeConnections = [];
+        bridgeNotes = [];
+        bridgeRequests = [];
+    }
+}
+
+function saveBridgeData() {
+    localStorage.setItem('heartmatch_bridge_connections', JSON.stringify(bridgeConnections));
+    localStorage.setItem('heartmatch_bridge_notes', JSON.stringify(bridgeNotes));
+    localStorage.setItem('heartmatch_bridge_requests', JSON.stringify(bridgeRequests));
+}
+
+// Initialize Bridge Connection feature
+function initBridge() {
+    loadBridgeData();
+    setupBridgeTabs();
+    renderBridgeConnections();
+    renderModQueue('pending');
+    updateModBadge();
+    setupNoteCharCount();
+
+    // If no demo data, add sample connections to showcase the feature
+    if (bridgeConnections.length === 0) {
+        addDemoBridgeData();
+    }
+}
+
+function addDemoBridgeData() {
+    const now = Date.now();
+    bridgeConnections = [
+        {
+            id: 'conn-demo-1',
+            parentName: 'Sarah',
+            childName: 'Marcus',
+            socialWorker: 'Ms. Rivera',
+            status: 'active',
+            createdAt: now - 7 * 86400000,
+            matchNotes: 'Sarah expressed interest in supporting older teens. Marcus is looking for a stable family connection.'
+        },
+        {
+            id: 'conn-demo-2',
+            parentName: 'David & Kim',
+            childName: 'Aisha',
+            socialWorker: 'Mr. Thompson',
+            status: 'active',
+            createdAt: now - 3 * 86400000,
+            matchNotes: 'David and Kim have experience with younger children. Aisha has expressed wanting a family with siblings.'
+        }
+    ];
+
+    bridgeNotes = [
+        {
+            id: 'note-demo-1',
+            connectionId: 'conn-demo-1',
+            from: 'Sarah',
+            fromRole: 'parent',
+            text: "Hi Marcus! My name is Sarah. I love hiking and cooking, and I have a really silly dog named Biscuit. I heard you like basketball - I'd love to hear about your favorite team!",
+            status: 'approved',
+            createdAt: now - 6 * 86400000,
+            reviewedBy: 'Ms. Rivera',
+            reviewedAt: now - 6 * 86400000 + 3600000
+        },
+        {
+            id: 'note-demo-2',
+            connectionId: 'conn-demo-1',
+            from: 'Marcus',
+            fromRole: 'youth',
+            text: "Hey Sarah. Biscuit sounds cool, what kind of dog? I'm into the Celtics. I also like drawing and video games. Do you have a yard?",
+            status: 'approved',
+            createdAt: now - 5 * 86400000,
+            reviewedBy: 'Ms. Rivera',
+            reviewedAt: now - 5 * 86400000 + 7200000
+        },
+        {
+            id: 'note-demo-3',
+            connectionId: 'conn-demo-1',
+            from: 'Sarah',
+            fromRole: 'parent',
+            text: "Biscuit is a golden retriever - total goofball! And yes, I have a big yard with a basketball hoop actually. I'd love to see some of your drawings someday if you'd like to share them.",
+            status: 'pending',
+            createdAt: now - 2 * 86400000
+        },
+        {
+            id: 'note-demo-4',
+            connectionId: 'conn-demo-2',
+            from: 'David & Kim',
+            fromRole: 'parent',
+            text: "Hi Aisha! We're David and Kim. We have two kids - Jaylen (10) and Maya (7) - who are so excited to meet you! We love game nights, trips to the park, and Maya insists I tell you we make the best mac and cheese. What do you like to do for fun?",
+            status: 'pending',
+            createdAt: now - 1 * 86400000
+        }
+    ];
+
+    saveBridgeData();
+    renderBridgeConnections();
+    renderModQueue('pending');
+    updateModBadge();
+}
+
+function setupBridgeTabs() {
+    const tabs = document.querySelectorAll('.bridge-tab');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            document.querySelectorAll('.bridge-panel').forEach(p => p.classList.remove('active'));
+            const panelId = tab.dataset.bridgeTab + '-panel';
+            document.getElementById(panelId)?.classList.add('active');
+
+            // Refresh relevant panel
+            if (tab.dataset.bridgeTab === 'my-connections') {
+                renderBridgeConnections();
+            } else if (tab.dataset.bridgeTab === 'send-note') {
+                populateNoteRecipients();
+            } else if (tab.dataset.bridgeTab === 'moderation') {
+                renderModQueue('pending');
+                renderAllConnectionsForMod();
+            }
+        });
+    });
+}
+
+// ─── Connection rendering ───
+function renderBridgeConnections() {
+    const grid = document.getElementById('bridge-connections-grid');
+    const emptyState = document.getElementById('bridge-empty-state');
+    if (!grid) return;
+
+    const userRole = localStorage.getItem('userRole') || 'youth';
+    const activeConns = bridgeConnections.filter(c => c.status === 'active');
+
+    if (activeConns.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) emptyState.style.display = 'flex';
+        return;
+    }
+    if (emptyState) emptyState.style.display = 'none';
+
+    grid.innerHTML = activeConns.map(conn => {
+        const noteCount = bridgeNotes.filter(n => n.connectionId === conn.id && n.status === 'approved').length;
+        const pendingCount = bridgeNotes.filter(n => n.connectionId === conn.id && n.status === 'pending').length;
+        const lastNote = bridgeNotes
+            .filter(n => n.connectionId === conn.id && n.status === 'approved')
+            .sort((a, b) => b.createdAt - a.createdAt)[0];
+        const daysSinceCreation = Math.floor((Date.now() - conn.createdAt) / 86400000);
+
+        return `
+            <div class="bridge-connection-card">
+                <div class="bridge-card-header">
+                    <div class="bridge-card-avatars">
+                        <div class="bridge-avatar parent-avatar">${conn.parentName[0]}</div>
+                        <div class="bridge-avatar-bridge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <div class="bridge-avatar child-avatar">${conn.childName[0]}</div>
+                    </div>
+                    <span class="bridge-card-status active">Active</span>
+                </div>
+                <div class="bridge-card-names">
+                    <span class="bridge-name-parent">${conn.parentName}</span>
+                    <span class="bridge-name-connector">&amp;</span>
+                    <span class="bridge-name-child">${conn.childName}</span>
+                </div>
+                <div class="bridge-card-meta">
+                    <span class="bridge-meta-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        ${conn.socialWorker}
+                    </span>
+                    <span class="bridge-meta-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        ${noteCount} note${noteCount !== 1 ? 's' : ''} exchanged
+                    </span>
+                    ${pendingCount > 0 ? `<span class="bridge-meta-item pending-item">${pendingCount} pending review</span>` : ''}
+                </div>
+                ${lastNote ? `
+                    <div class="bridge-card-preview">
+                        <span class="preview-from">${lastNote.from}:</span>
+                        <span class="preview-text">${lastNote.text.substring(0, 80)}${lastNote.text.length > 80 ? '...' : ''}</span>
+                    </div>
+                ` : ''}
+                <div class="bridge-card-footer">
+                    <span class="bridge-card-date">Connected ${daysSinceCreation} day${daysSinceCreation !== 1 ? 's' : ''} ago</span>
+                    <button class="bridge-write-btn" onclick="openNoteForConnection('${conn.id}')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        Write a Note
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// ─── New connection form ───
+function showNewConnectionForm() {
+    document.getElementById('new-connection-form').style.display = 'block';
+    // Pre-fill name from profile
+    const nameInput = document.getElementById('bridge-name');
+    if (nameInput && userProfile?.name) {
+        nameInput.value = userProfile.name;
+    }
+    // Set role from settings
+    const roleSelect = document.getElementById('bridge-role');
+    const savedRole = localStorage.getItem('userRole') || 'youth';
+    if (roleSelect) {
+        roleSelect.value = savedRole === 'parent' ? 'parent' : 'youth';
+    }
+}
+
+function hideNewConnectionForm() {
+    document.getElementById('new-connection-form').style.display = 'none';
+}
+
+function submitConnectionRequest() {
+    const role = document.getElementById('bridge-role')?.value;
+    const name = document.getElementById('bridge-name')?.value?.trim();
+    const about = document.getElementById('bridge-about')?.value?.trim();
+    const lookingFor = document.getElementById('bridge-looking-for')?.value?.trim();
+
+    if (!name) {
+        alert('Please enter your first name.');
+        return;
+    }
+
+    const request = {
+        id: 'req-' + Date.now(),
+        role,
+        name,
+        about: about || '',
+        lookingFor: lookingFor || '',
+        status: 'pending',
+        createdAt: Date.now()
+    };
+
+    bridgeRequests.push(request);
+    saveBridgeData();
+
+    // Clear form
+    document.getElementById('bridge-about').value = '';
+    document.getElementById('bridge-looking-for').value = '';
+    hideNewConnectionForm();
+
+    alert(`Thank you, ${name}! Your connection request has been submitted. A social worker will review your request and find a suitable match. You'll be notified when a bridge connection is established.`);
+}
+
+// ─── Note sending ───
+function populateNoteRecipients() {
+    const select = document.getElementById('bridge-note-recipient');
+    if (!select) return;
+
+    const activeConns = bridgeConnections.filter(c => c.status === 'active');
+    select.innerHTML = '<option value="">Select a connection...</option>' +
+        activeConns.map(c => `<option value="${c.id}">${c.parentName} & ${c.childName}</option>`).join('');
+
+    // Set up change handler
+    select.onchange = () => {
+        const connId = select.value;
+        if (connId) {
+            renderNoteThread(connId);
+            document.getElementById('bridge-note-compose').style.display = 'block';
+            document.getElementById('bridge-thread-empty').style.display = 'none';
+            const conn = bridgeConnections.find(c => c.id === connId);
+            if (conn) {
+                document.getElementById('compose-to-name').textContent = `To: ${conn.parentName} & ${conn.childName}`;
+            }
+        } else {
+            document.getElementById('bridge-note-compose').style.display = 'none';
+            document.getElementById('bridge-thread-empty').style.display = 'block';
+            document.getElementById('bridge-note-thread').innerHTML = '<div class="bridge-thread-empty" id="bridge-thread-empty"><p>Select a connection above to see your note history and send a new note.</p></div>';
+        }
+    };
+}
+
+function renderNoteThread(connectionId) {
+    const thread = document.getElementById('bridge-note-thread');
+    if (!thread) return;
+
+    const conn = bridgeConnections.find(c => c.id === connectionId);
+    const notes = bridgeNotes
+        .filter(n => n.connectionId === connectionId && n.status === 'approved')
+        .sort((a, b) => a.createdAt - b.createdAt);
+
+    if (notes.length === 0) {
+        thread.innerHTML = `
+            <div class="bridge-thread-start">
+                <div class="thread-start-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <h4>The beginning of a bridge</h4>
+                <p>This is the start of the connection between ${conn?.parentName || 'the family'} and ${conn?.childName || 'the child'}. Send the first note to begin building trust!</p>
+            </div>
+        `;
+        return;
+    }
+
+    thread.innerHTML = notes.map(note => {
+        const date = new Date(note.createdAt);
+        const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const isParent = note.fromRole === 'parent';
+
+        return `
+            <div class="bridge-note-bubble ${isParent ? 'note-from-parent' : 'note-from-child'}">
+                <div class="note-bubble-header">
+                    <span class="note-bubble-avatar">${note.from[0]}</span>
+                    <span class="note-bubble-name">${note.from}</span>
+                    <span class="note-bubble-role">${isParent ? 'Family' : 'Youth'}</span>
+                    <span class="note-bubble-date">${dateStr}</span>
+                </div>
+                <div class="note-bubble-text">${note.text}</div>
+                <div class="note-bubble-footer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Reviewed by ${note.reviewedBy || 'social worker'}
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    // Scroll to bottom of thread
+    thread.scrollTop = thread.scrollHeight;
+}
+
+function setupNoteCharCount() {
+    const textarea = document.getElementById('bridge-note-text');
+    const counter = document.getElementById('note-char-count');
+    if (textarea && counter) {
+        textarea.addEventListener('input', () => {
+            counter.textContent = `${textarea.value.length} / 1000`;
+        });
+    }
+}
+
+function sendBridgeNote() {
+    const connId = document.getElementById('bridge-note-recipient')?.value;
+    const text = document.getElementById('bridge-note-text')?.value?.trim();
+
+    if (!connId) {
+        alert('Please select a connection.');
+        return;
+    }
+    if (!text) {
+        alert('Please write a note before sending.');
+        return;
+    }
+
+    const conn = bridgeConnections.find(c => c.id === connId);
+    const userRole = localStorage.getItem('userRole') || 'youth';
+    const userName = userProfile?.name || (userRole === 'parent' ? conn?.parentName : conn?.childName) || 'Anonymous';
+
+    const note = {
+        id: 'note-' + Date.now(),
+        connectionId: connId,
+        from: userName,
+        fromRole: userRole === 'parent' ? 'parent' : 'youth',
+        text: text,
+        status: 'pending',
+        createdAt: Date.now()
+    };
+
+    bridgeNotes.push(note);
+    saveBridgeData();
+
+    // Clear textarea
+    document.getElementById('bridge-note-text').value = '';
+    document.getElementById('note-char-count').textContent = '0 / 1000';
+
+    // Update mod badge
+    updateModBadge();
+
+    // Refresh thread view
+    renderNoteThread(connId);
+
+    alert('Your note has been submitted! A social worker will review it before delivering it to your connection. This keeps everyone safe.');
+}
+
+function openNoteForConnection(connId) {
+    // Switch to Send a Note tab
+    document.querySelectorAll('.bridge-tab').forEach(t => t.classList.remove('active'));
+    document.querySelector('.bridge-tab[data-bridge-tab="send-note"]').classList.add('active');
+    document.querySelectorAll('.bridge-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('send-note-panel').classList.add('active');
+
+    populateNoteRecipients();
+
+    // Select the right connection
+    const select = document.getElementById('bridge-note-recipient');
+    if (select) {
+        select.value = connId;
+        select.dispatchEvent(new Event('change'));
+    }
+}
+
+// ─── Moderation (Social Worker) ───
+function renderModQueue(filter) {
+    const queue = document.getElementById('bridge-mod-queue');
+    const emptyEl = document.getElementById('bridge-mod-empty');
+    if (!queue) return;
+
+    let notes;
+    if (filter === 'all') {
+        notes = [...bridgeNotes].sort((a, b) => b.createdAt - a.createdAt);
+    } else {
+        notes = bridgeNotes
+            .filter(n => n.status === filter)
+            .sort((a, b) => b.createdAt - a.createdAt);
+    }
+
+    // Update pending count
+    const pendingCount = bridgeNotes.filter(n => n.status === 'pending').length;
+    const pendingCountEl = document.getElementById('pending-count');
+    if (pendingCountEl) pendingCountEl.textContent = pendingCount;
+
+    if (notes.length === 0) {
+        queue.innerHTML = '';
+        if (emptyEl) emptyEl.style.display = 'flex';
+        return;
+    }
+    if (emptyEl) emptyEl.style.display = 'none';
+
+    queue.innerHTML = notes.map(note => {
+        const conn = bridgeConnections.find(c => c.id === note.connectionId);
+        const date = new Date(note.createdAt);
+        const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+        const isParent = note.fromRole === 'parent';
+
+        return `
+            <div class="bridge-mod-card ${note.status}">
+                <div class="mod-card-header">
+                    <div class="mod-card-route">
+                        <span class="mod-from">${note.from}</span>
+                        <span class="mod-arrow">&#8594;</span>
+                        <span class="mod-to">${isParent ? conn?.childName : conn?.parentName}</span>
+                    </div>
+                    <span class="mod-status-badge ${note.status}">${note.status}</span>
+                </div>
+                <div class="mod-card-connection">
+                    Connection: ${conn?.parentName || '?'} &amp; ${conn?.childName || '?'} &bull; ${dateStr}
+                </div>
+                <div class="mod-card-text">${note.text}</div>
+                ${note.flagReason ? `<div class="mod-card-flag-reason">Flag reason: ${note.flagReason}</div>` : ''}
+                ${note.status === 'pending' ? `
+                    <div class="mod-card-actions">
+                        <button class="mod-approve-btn" onclick="approveNote('${note.id}')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                            Approve &amp; Deliver
+                        </button>
+                        <button class="mod-flag-btn" onclick="flagNote('${note.id}')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                            Flag for Review
+                        </button>
+                    </div>
+                ` : ''}
+                ${note.status === 'approved' ? `
+                    <div class="mod-card-reviewed">
+                        Approved by ${note.reviewedBy || 'social worker'} on ${note.reviewedAt ? new Date(note.reviewedAt).toLocaleDateString() : 'N/A'}
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    }).join('');
+}
+
+function approveNote(noteId) {
+    const note = bridgeNotes.find(n => n.id === noteId);
+    if (!note) return;
+
+    note.status = 'approved';
+    note.reviewedBy = userProfile?.name || 'Social Worker';
+    note.reviewedAt = Date.now();
+    saveBridgeData();
+    renderModQueue(getCurrentModFilter());
+    updateModBadge();
+    renderBridgeConnections();
+}
+
+function flagNote(noteId) {
+    const reason = prompt('Why is this note being flagged? (This will not be shared with the sender or recipient.)');
+    if (reason === null) return; // cancelled
+
+    const note = bridgeNotes.find(n => n.id === noteId);
+    if (!note) return;
+
+    note.status = 'flagged';
+    note.flagReason = reason || 'Flagged for review';
+    note.reviewedBy = userProfile?.name || 'Social Worker';
+    note.reviewedAt = Date.now();
+    saveBridgeData();
+    renderModQueue(getCurrentModFilter());
+    updateModBadge();
+}
+
+function filterModNotes(filter) {
+    document.querySelectorAll('.bridge-mod-filter').forEach(f => f.classList.remove('active'));
+    document.querySelector(`.bridge-mod-filter[data-filter="${filter}"]`)?.classList.add('active');
+    renderModQueue(filter);
+}
+
+function getCurrentModFilter() {
+    const activeFilter = document.querySelector('.bridge-mod-filter.active');
+    return activeFilter?.dataset?.filter || 'pending';
+}
+
+function updateModBadge() {
+    const pending = bridgeNotes.filter(n => n.status === 'pending').length;
+    const badge = document.getElementById('mod-badge');
+    if (badge) {
+        if (pending > 0) {
+            badge.textContent = pending;
+            badge.style.display = 'inline-flex';
+        } else {
+            badge.style.display = 'none';
+        }
+    }
+}
+
+// ─── Social Worker: Create match ───
+function createBridgeMatch() {
+    const parentName = document.getElementById('match-parent-name')?.value?.trim();
+    const childName = document.getElementById('match-child-name')?.value?.trim();
+    const notes = document.getElementById('match-notes')?.value?.trim();
+
+    if (!parentName || !childName) {
+        alert('Please enter both the family name and child name.');
+        return;
+    }
+
+    const conn = {
+        id: 'conn-' + Date.now(),
+        parentName,
+        childName,
+        socialWorker: userProfile?.name || 'Social Worker',
+        status: 'active',
+        createdAt: Date.now(),
+        matchNotes: notes || ''
+    };
+
+    bridgeConnections.push(conn);
+    saveBridgeData();
+
+    // Clear form
+    document.getElementById('match-parent-name').value = '';
+    document.getElementById('match-child-name').value = '';
+    document.getElementById('match-notes').value = '';
+
+    renderAllConnectionsForMod();
+    renderBridgeConnections();
+
+    alert(`Bridge connection created between ${parentName} and ${childName}! Both parties can now exchange notes through the Bridge Connection feature.`);
+}
+
+function renderAllConnectionsForMod() {
+    const container = document.getElementById('bridge-all-connections');
+    if (!container) return;
+
+    if (bridgeConnections.length === 0) {
+        container.innerHTML = '<p class="mod-no-connections">No connections created yet.</p>';
+        return;
+    }
+
+    container.innerHTML = bridgeConnections.map(conn => {
+        const noteCount = bridgeNotes.filter(n => n.connectionId === conn.id).length;
+        const approvedCount = bridgeNotes.filter(n => n.connectionId === conn.id && n.status === 'approved').length;
+        const daysSince = Math.floor((Date.now() - conn.createdAt) / 86400000);
+
+        return `
+            <div class="bridge-mod-connection-card">
+                <div class="mod-conn-names">
+                    <strong>${conn.parentName}</strong> &amp; <strong>${conn.childName}</strong>
+                </div>
+                <div class="mod-conn-meta">
+                    Facilitator: ${conn.socialWorker} &bull; ${daysSince}d ago &bull; ${approvedCount}/${noteCount} notes delivered
+                </div>
+                <span class="bridge-card-status ${conn.status}">${conn.status}</span>
+            </div>
+        `;
+    }).join('');
+}
+
 // Make functions available globally
 window.sendMessage = sendMessage;
 window.exploreVoice = exploreVoice;
@@ -1703,3 +2299,12 @@ window.submitFamilyInterest = submitFamilyInterest;
 window.testConnection = testConnection;
 window.saveAISettings = saveAISettings;
 window.updateProviderUI = updateProviderUI;
+window.showNewConnectionForm = showNewConnectionForm;
+window.hideNewConnectionForm = hideNewConnectionForm;
+window.submitConnectionRequest = submitConnectionRequest;
+window.sendBridgeNote = sendBridgeNote;
+window.openNoteForConnection = openNoteForConnection;
+window.approveNote = approveNote;
+window.flagNote = flagNote;
+window.filterModNotes = filterModNotes;
+window.createBridgeMatch = createBridgeMatch;

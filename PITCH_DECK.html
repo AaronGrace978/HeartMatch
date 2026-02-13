@@ -396,6 +396,8 @@
             .arch-layer { flex-direction:column; text-align:center; }
             section { padding:80px 0; }
             .features-grid, .audience-grid { grid-template-columns:1fr; }
+            #team .container > .reveal { grid-template-columns:1fr !important; }
+            #ask .container > .reveal:nth-child(5) { grid-template-columns:1fr !important; }
         }
     </style>
 </head>
@@ -415,12 +417,13 @@
         </div>
         <div class="nav-links">
             <a href="#hero">Home</a>
-            <a href="#about">About</a>
-            <a href="#features">Features</a>
-            <a href="#how">How It Works</a>
-            <a href="#tech">Tech</a>
-            <a href="#ei">EI Layer</a>
-            <a href="#impact">Impact</a>
+            <a href="#problem">Problem</a>
+            <a href="#features">Solution</a>
+            <a href="#market">Market</a>
+            <a href="#model">Model</a>
+            <a href="#traction">Traction</a>
+            <a href="#team">Team</a>
+            <a href="#ask">The Ask</a>
         </div>
     </div>
 </nav>
@@ -476,25 +479,61 @@
     <div class="container">
         <div class="stats-row reveal">
             <div class="stat-card">
+                <div class="stat-num">437K</div>
+                <div class="stat-label">Children in US Foster Care</div>
+            </div>
+            <div class="stat-card">
                 <div class="stat-num" data-target="50">0</div>
-                <div class="stat-label">US States Covered</div>
+                <div class="stat-label">States Fully Covered</div>
             </div>
             <div class="stat-card">
-                <div class="stat-num" data-target="24">0</div>
-                <div class="stat-label">/ 7 AI Availability</div>
+                <div class="stat-num">20K+</div>
+                <div class="stat-label">Youth Age Out Yearly</div>
             </div>
             <div class="stat-card">
-                <div class="stat-num" data-target="14">0</div>
-                <div class="stat-label">Placements Survived</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-num">∞</div>
-                <div class="stat-label">Never Forgets</div>
+                <div class="stat-num">$8B</div>
+                <div class="stat-label">Annual Federal Spending</div>
             </div>
         </div>
     </div>
 
-    <!-- ════════ ABOUT / WHO IT SERVES ════════ -->
+    <!-- ════════ THE PROBLEM ════════ -->
+    <section id="problem">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label"><span class="line"></span> The Problem</span>
+                <h2 class="section-title">A system designed<br>to forget you.</h2>
+                <p class="section-desc">Every year, 437,000 children cycle through a system that's fragmented, under-resourced, and profoundly isolating.</p>
+            </div>
+
+            <div class="problem-grid reveal" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; margin-top:50px;">
+                <div class="feature-card" style="border-left:3px solid #ef4444;">
+                    <div style="font-size:2.8em; font-weight:900; color:#ef4444; margin-bottom:8px;">50%</div>
+                    <h3>Experience Homelessness</h3>
+                    <p>Within 18 months of aging out of foster care, half of former foster youth experience homelessness. No safety net. No family to call.</p>
+                </div>
+                <div class="feature-card" style="border-left:3px solid var(--orange);">
+                    <div style="font-size:2.8em; font-weight:900; color:var(--orange); margin-bottom:8px;">3%</div>
+                    <h3>Earn a College Degree</h3>
+                    <p>Only 3% of foster youth earn a 4-year degree, compared to 33% of the general population. Most don't know what resources exist.</p>
+                </div>
+                <div class="feature-card" style="border-left:3px solid var(--pink);">
+                    <div style="font-size:2.8em; font-weight:900; color:var(--pink); margin-bottom:8px;">6.9</div>
+                    <h3>Average Placements</h3>
+                    <p>Each placement disruption means new schools, new faces, new rules. Every move reinforces "I'm too much. I'm a burden."</p>
+                </div>
+            </div>
+
+            <div class="feature-card reveal" style="margin-top:30px; text-align:center; padding:44px;">
+                <h3 style="font-size:1.6em; margin-bottom:16px;">The Real Problem Beneath the Numbers</h3>
+                <p style="font-size:1.15em; max-width:750px; margin:0 auto; line-height:1.8;">
+                    Foster youth learn one devastating lesson: <strong style="color:var(--pink);">their needs don't matter</strong>. Social workers carry caseloads of 30+ children. Families want to help but can't navigate the system. There is <strong>no single platform</strong> that connects youth, families, and workers with the AI-powered support, legal knowledge, and emotional care they need.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════ WHO IT SERVES ════════ -->
     <section id="about">
         <div class="container">
             <div class="reveal">
@@ -506,19 +545,19 @@
                 <div class="audience-card reveal">
                     <div class="audience-avatar icon-purple">🧑‍🎓</div>
                     <h3>Foster Youth</h3>
-                    <p>Emotional support, life skills, legal rights, crisis resources, and an AI companion that remembers your story.</p>
-                    <span class="age">Ages 14 &ndash; 24</span>
+                    <p>Emotional support, life skills, legal rights, crisis resources, and an AI companion that remembers your story and never leaves.</p>
+                    <span class="age">Ages 14 &ndash; 26</span>
                 </div>
                 <div class="audience-card reveal">
                     <div class="audience-avatar icon-pink">👨‍👩‍👧</div>
                     <h3>Foster & Adoptive Families</h3>
-                    <p>Learn the process, find children who need homes, get guidance and support every step of the way.</p>
+                    <p>Learn the process, discover state-specific adoption resources, connect with children through Bridge Connection, and get AI-guided support.</p>
                     <span class="age">Prospective & Current</span>
                 </div>
                 <div class="audience-card reveal">
                     <div class="audience-avatar icon-blue">📋</div>
                     <h3>Social Workers</h3>
-                    <p>Laws database, federal timelines, state resources, family matching tools, and an AI assistant for your caseload.</p>
+                    <p>Laws database, federal timelines, family matching tools, Bridge Connection moderation, and an AI assistant for case management.</p>
                     <span class="age">Case Management</span>
                 </div>
             </div>
@@ -536,12 +575,24 @@
                 <div class="feature-card reveal">
                     <div class="feature-icon icon-purple">💬</div>
                     <h3>Chat with Heart</h3>
-                    <p>Trauma-informed AI companion powered by Ollama Cloud. Remembers your story, validates your feelings, and offers real help.</p>
+                    <p>Trauma-informed AI companion with multi-provider support. Remembers your story, validates your feelings, and offers real help.</p>
                     <ul>
                         <li>State-specific knowledge for all 50 states</li>
+                        <li>3 AI providers: Ollama, OpenAI (GPT-5.2), Anthropic (Opus 4.6)</li>
+                        <li>Crisis detection &amp; automatic resource surfacing</li>
                         <li>Conversation memory &mdash; never forgets you</li>
-                        <li>Crisis detection &amp; resource integration</li>
-                        <li>Multiple AI model options</li>
+                    </ul>
+                </div>
+                <div class="feature-card reveal" style="border:1px solid rgba(249,115,22,.3); background:linear-gradient(135deg,rgba(249,115,22,.06),var(--glass));">
+                    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(249,115,22,.15);color:var(--orange);padding:4px 12px;border-radius:20px;font-size:.75em;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;">New Feature</div>
+                    <div class="feature-icon icon-orange">🌉</div>
+                    <h3>Bridge Connection</h3>
+                    <p>Facilitated, social-worker-moderated notes between prospective parents and children in care. Building trust safely.</p>
+                    <ul>
+                        <li>Parents &amp; children exchange notes</li>
+                        <li>Every note reviewed by social worker before delivery</li>
+                        <li>No personal info shared &mdash; safety first</li>
+                        <li>Connection dashboard with note history</li>
                     </ul>
                 </div>
                 <div class="feature-card reveal">
@@ -557,45 +608,45 @@
                 </div>
                 <div class="feature-card reveal">
                     <div class="feature-icon icon-blue">⚖️</div>
-                    <h3>Laws & Rights</h3>
+                    <h3>Laws & Rights Database</h3>
                     <p>Comprehensive legal database covering all 50 US states plus international law (UN, UK, Canada, Australia, EU).</p>
                     <ul>
-                        <li>State-specific foster care laws</li>
-                        <li>International conventions &amp; rights</li>
-                        <li>Searchable &amp; filterable database</li>
-                        <li>ASFA timelines &amp; requirements</li>
+                        <li>State-specific foster care laws &amp; rights</li>
+                        <li>International conventions &amp; frameworks</li>
+                        <li>Federal laws (ASFA, ICWA, Chafee, etc.)</li>
+                        <li>Plain-language explanations</li>
                     </ul>
                 </div>
                 <div class="feature-card reveal">
                     <div class="feature-icon icon-green">📚</div>
-                    <h3>Life Skills</h3>
-                    <p>Step-by-step guides for the stuff nobody taught you. Banking, housing, jobs, healthcare, education.</p>
+                    <h3>Life Skills Academy</h3>
+                    <p>Step-by-step guides for the stuff nobody taught you. Banking, housing, jobs, healthcare, budgeting, cooking.</p>
                     <ul>
-                        <li>Opening your first bank account</li>
-                        <li>Renting your first apartment</li>
+                        <li>8 comprehensive skill modules</li>
+                        <li>From opening a bank account to renting</li>
                         <li>Job searching &amp; interview prep</li>
-                        <li>Healthcare &amp; insurance navigation</li>
+                        <li>Linked resources &amp; next steps</li>
                     </ul>
                 </div>
                 <div class="feature-card reveal">
                     <div class="feature-icon icon-orange">🏠</div>
                     <h3>Family Match</h3>
-                    <p>Connecting hearts. Tools for youth, families, and workers to navigate matching and placement.</p>
+                    <p>Connecting hearts. Tools for youth, families, and workers to navigate matching, foster care, and adoption.</p>
                     <ul>
-                        <li>Learn about fostering &amp; adoption</li>
-                        <li>Resources for prospective families</li>
-                        <li>Youth-centered matching support</li>
-                        <li>AI-assisted Q&amp;A</li>
+                        <li>State-specific adoption process &amp; tax credits</li>
+                        <li>Interest forms for prospective families</li>
+                        <li>Youth-centered info on adoption</li>
+                        <li>Links to 50 state waiting-child galleries</li>
                     </ul>
                 </div>
                 <div class="feature-card reveal">
                     <div class="feature-icon icon-cyan">📋</div>
                     <h3>Social Worker Tools</h3>
-                    <p>Case management support with legal references, timelines, and an AI assistant that knows the rules.</p>
+                    <p>Case management support with legal references, timelines, Bridge Connection moderation, and AI assistance.</p>
                     <ul>
                         <li>Federal &amp; state timeline references</li>
-                        <li>TPR &amp; permanency hearing schedules</li>
-                        <li>State resource directories</li>
+                        <li>Bridge Connection note moderation panel</li>
+                        <li>Create &amp; manage family-child matches</li>
                         <li>AI assistant for case questions</li>
                     </ul>
                 </div>
@@ -710,15 +761,15 @@
             </div>
             <div class="tech-grid reveal">
                 <div class="tech-pill"><span class="dot" style="background:var(--purple)"></span> Vite</div>
-                <div class="tech-pill"><span class="dot" style="background:var(--blue)"></span> Vanilla JS</div>
-                <div class="tech-pill"><span class="dot" style="background:var(--green)"></span> Node.js</div>
-                <div class="tech-pill"><span class="dot" style="background:var(--green)"></span> Express.js</div>
+                <div class="tech-pill"><span class="dot" style="background:var(--blue)"></span> Vanilla JS (Zero Bloat)</div>
+                <div class="tech-pill"><span class="dot" style="background:var(--green)"></span> Node.js + Express</div>
                 <div class="tech-pill"><span class="dot" style="background:var(--pink)"></span> Ollama Cloud API</div>
-                <div class="tech-pill"><span class="dot" style="background:var(--orange)"></span> Tauri</div>
-                <div class="tech-pill"><span class="dot" style="background:var(--orange)"></span> Rust</div>
-                <div class="tech-pill"><span class="dot" style="background:var(--cyan)"></span> HTML5 / CSS3</div>
-                <div class="tech-pill"><span class="dot" style="background:var(--purple-light)"></span> gpt-oss:20b</div>
+                <div class="tech-pill"><span class="dot" style="background:var(--green)"></span> OpenAI (GPT-5.2, o3)</div>
+                <div class="tech-pill"><span class="dot" style="background:var(--purple-light)"></span> Anthropic (Opus 4.6)</div>
+                <div class="tech-pill"><span class="dot" style="background:var(--orange)"></span> Tauri + Rust</div>
+                <div class="tech-pill"><span class="dot" style="background:var(--cyan)"></span> REST API (Bridge Connection)</div>
                 <div class="tech-pill"><span class="dot" style="background:var(--pink)"></span> qwen3-vl:235b</div>
+                <div class="tech-pill"><span class="dot" style="background:var(--blue)"></span> localStorage Persistence</div>
             </div>
 
             <div class="features-grid" style="margin-top:40px;">
@@ -823,53 +874,322 @@
         </div>
     </section>
 
-    <!-- ════════ IMPACT ════════ -->
-    <section id="impact">
+    <!-- ════════ MARKET OPPORTUNITY ════════ -->
+    <section id="market">
         <div class="container">
             <div class="reveal">
-                <span class="section-label"><span class="line"></span> Why It Matters</span>
-                <h2 class="section-title">Built from pain.<br>Designed for healing.</h2>
+                <span class="section-label"><span class="line"></span> Market Opportunity</span>
+                <h2 class="section-title">A $14B ecosystem<br>with zero AI tools.</h2>
+                <p class="section-desc">The foster care system spends billions but has almost no technology purpose-built for the people inside it.</p>
             </div>
 
-            <div class="features-grid">
-                <div class="feature-card reveal">
-                    <div class="feature-icon icon-purple">🔥</div>
-                    <h3>The Problem</h3>
-                    <ul>
-                        <li>Frequent placements destroy relationships</li>
-                        <li>Youth learn their needs are "too much"</li>
-                        <li>Complex legal systems nobody explains</li>
-                        <li>Aging out with zero life skills</li>
-                        <li>Social workers drowning in caseloads</li>
-                        <li>Families can't find children who need them</li>
-                    </ul>
+            <div class="stats-row reveal" style="margin-top:50px;">
+                <div class="stat-card">
+                    <div class="stat-num">$14B</div>
+                    <div class="stat-label">Total Addressable Market</div>
+                    <div style="font-size:.78em; color:#64748b; margin-top:6px;">Child welfare technology + services</div>
                 </div>
-                <div class="feature-card reveal">
-                    <div class="feature-icon icon-green">💜</div>
-                    <h3>The Solution</h3>
-                    <ul>
-                        <li>A companion that never leaves</li>
-                        <li>Validates that your needs matter</li>
-                        <li>Laws &amp; rights in plain language</li>
-                        <li>Step-by-step life skills education</li>
-                        <li>AI-powered case management tools</li>
-                        <li>Family matching to connect hearts</li>
-                    </ul>
+                <div class="stat-card">
+                    <div class="stat-num">$3.2B</div>
+                    <div class="stat-label">Serviceable Market</div>
+                    <div style="font-size:.78em; color:#64748b; margin-top:6px;">AI-ready: agencies, nonprofits, families</div>
                 </div>
-                <div class="feature-card reveal">
-                    <div class="feature-icon icon-pink">✨</div>
-                    <h3>What Makes It Different</h3>
-                    <ul>
-                        <li>Built by someone who lived it &mdash; 14 placements</li>
-                        <li>Not theoretical &mdash; built from real experience</li>
-                        <li>Trauma-informed at every layer</li>
-                        <li>Comprehensive: all 50 states + international</li>
-                        <li>Free, private, always available</li>
-                        <li>Emotional Intelligence Layer coming</li>
-                    </ul>
+                <div class="stat-card">
+                    <div class="stat-num">$640M</div>
+                    <div class="stat-label">Obtainable Market</div>
+                    <div style="font-size:.78em; color:#64748b; margin-top:6px;">Year 5 target at 20% penetration</div>
                 </div>
             </div>
 
+            <div class="features-grid reveal" style="margin-top:40px;">
+                <div class="feature-card">
+                    <div class="feature-icon icon-purple">🏛️</div>
+                    <h3>437,000 Youth in Care</h3>
+                    <p>Plus 700,000+ who interact with the system annually. Each one needs resources, emotional support, and legal knowledge that's currently scattered or inaccessible.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-pink">👨‍👩‍👧</div>
+                    <h3>2M+ Prospective Families</h3>
+                    <p>Millions of Americans have considered fostering or adoption. The process is confusing and the information is fragmented across 50 different state systems.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-blue">📋</div>
+                    <h3>275,000 Social Workers</h3>
+                    <p>Child welfare workers carry 25-35 cases each. They need tools that save time, reduce errors, and help them serve children better. Turnover is 30-40% annually.</p>
+                </div>
+            </div>
+
+            <div class="feature-card reveal" style="margin-top:30px; padding:36px; text-align:center;">
+                <h3 style="font-size:1.4em; margin-bottom:16px; color:#f1f5f9;">Competitive Landscape</h3>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin-top:20px; text-align:left;">
+                    <div style="padding:20px; background:rgba(239,68,68,.06); border:1px solid rgba(239,68,68,.15); border-radius:14px;">
+                        <div style="font-weight:700; color:#ef4444; margin-bottom:8px;">Existing Solutions</div>
+                        <p style="color:#94a3b8; font-size:.9em; line-height:1.6;">Case management software (Binti, CaseBook) &mdash; designed for agencies, not youth. No AI companion. No emotional support. No direct youth access. $50K+/year per agency.</p>
+                    </div>
+                    <div style="padding:20px; background:rgba(16,185,129,.06); border:1px solid rgba(16,185,129,.15); border-radius:14px;">
+                        <div style="font-weight:700; color:var(--green); margin-bottom:8px;">HeartMatch Advantage</div>
+                        <p style="color:#94a3b8; font-size:.9em; line-height:1.6;">First AI platform serving <strong>all three audiences</strong>: youth, families, and workers. Trauma-informed design. Free for youth. 50-state law database. Bridge Connection. Built by lived experience.</p>
+                    </div>
+                    <div style="padding:20px; background:rgba(124,58,237,.06); border:1px solid rgba(124,58,237,.15); border-radius:14px;">
+                        <div style="font-weight:700; color:var(--purple-light); margin-bottom:8px;">Moat &amp; Defensibility</div>
+                        <p style="color:#94a3b8; font-size:.9em; line-height:1.6;">Proprietary 50-state laws database. Founder's lived experience. Trauma-informed prompt engineering. Bridge Connection IP. EI Layer (patent-pending opportunity). Network effects across all three user types.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════ BUSINESS MODEL ════════ -->
+    <section id="model">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label"><span class="line"></span> Business Model</span>
+                <h2 class="section-title">Free for youth.<br>Sustainable for everyone.</h2>
+                <p class="section-desc">A mission-driven model that ensures foster youth always have free access while generating sustainable revenue.</p>
+            </div>
+
+            <div class="features-grid reveal" style="margin-top:50px;">
+                <div class="feature-card" style="border-top:3px solid var(--green);">
+                    <div style="font-size:.78em; font-weight:700; color:var(--green); text-transform:uppercase; letter-spacing:2px; margin-bottom:12px;">Primary Revenue</div>
+                    <div class="feature-icon icon-green">🏛️</div>
+                    <h3>Agency & State Contracts</h3>
+                    <p>License HeartMatch to state child welfare agencies as a case management and youth support tool.</p>
+                    <ul>
+                        <li>SaaS model: $5-15/child/month per agency</li>
+                        <li>Social worker dashboard &amp; moderation tools</li>
+                        <li>Bridge Connection facilitation platform</li>
+                        <li>Analytics &amp; outcome reporting</li>
+                    </ul>
+                </div>
+                <div class="feature-card" style="border-top:3px solid var(--purple-light);">
+                    <div style="font-size:.78em; font-weight:700; color:var(--purple-light); text-transform:uppercase; letter-spacing:2px; margin-bottom:12px;">Secondary Revenue</div>
+                    <div class="feature-icon icon-purple">🤝</div>
+                    <h3>Nonprofit & Foundation Partnerships</h3>
+                    <p>Partner with foster care nonprofits, foundations, and advocacy organizations.</p>
+                    <ul>
+                        <li>White-label solutions for nonprofits</li>
+                        <li>Grant-funded deployments</li>
+                        <li>Corporate social responsibility partnerships</li>
+                        <li>Training &amp; implementation services</li>
+                    </ul>
+                </div>
+                <div class="feature-card" style="border-top:3px solid var(--pink);">
+                    <div style="font-size:.78em; font-weight:700; color:var(--pink); text-transform:uppercase; letter-spacing:2px; margin-bottom:12px;">Future Revenue</div>
+                    <div class="feature-icon icon-pink">🧠</div>
+                    <h3>EI Layer Premium</h3>
+                    <p>Advanced Emotional Intelligence features as a premium tier for agencies and therapeutic providers.</p>
+                    <ul>
+                        <li>Emotional pattern tracking &amp; reports</li>
+                        <li>Therapist integration dashboard</li>
+                        <li>Predictive crisis intervention alerts</li>
+                        <li>Anonymized outcome data for research</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="reveal" style="margin-top:40px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px;">
+                <div style="text-align:center; padding:30px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px;">
+                    <div style="font-size:2.2em; font-weight:900; background:linear-gradient(135deg,var(--green),var(--cyan)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">$0</div>
+                    <div style="color:#94a3b8; margin-top:6px; font-size:.9em;">Forever Free for Youth</div>
+                </div>
+                <div style="text-align:center; padding:30px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px;">
+                    <div style="font-size:2.2em; font-weight:900; background:linear-gradient(135deg,var(--purple-light),var(--pink)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">85%</div>
+                    <div style="color:#94a3b8; margin-top:6px; font-size:.9em;">Gross Margin Target</div>
+                </div>
+                <div style="text-align:center; padding:30px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px;">
+                    <div style="font-size:2.2em; font-weight:900; background:linear-gradient(135deg,var(--orange),var(--pink)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">18mo</div>
+                    <div style="color:#94a3b8; margin-top:6px; font-size:.9em;">Path to Profitability</div>
+                </div>
+                <div style="text-align:center; padding:30px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px;">
+                    <div style="font-size:2.2em; font-weight:900; background:linear-gradient(135deg,var(--blue),var(--purple-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">150%</div>
+                    <div style="color:#94a3b8; margin-top:6px; font-size:.9em;">Net Revenue Retention (Target)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════ TRACTION & ROADMAP ════════ -->
+    <section id="traction">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label"><span class="line"></span> Traction &amp; Roadmap</span>
+                <h2 class="section-title">Built fast.<br>Moving faster.</h2>
+            </div>
+
+            <div class="reveal" style="margin-top:50px;">
+                <h3 style="font-size:1.4em; margin-bottom:30px; color:#f1f5f9;">What's Been Built</h3>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;">
+                    <div class="arch-layer" style="border-left:3px solid var(--green);">
+                        <div class="num icon-green" style="color:var(--green);">&#10003;</div>
+                        <div class="info"><h4>Full AI Chat System</h4><p>3 providers (Ollama, OpenAI, Anthropic), trauma-informed prompts, conversation memory</p></div>
+                    </div>
+                    <div class="arch-layer" style="border-left:3px solid var(--green);">
+                        <div class="num icon-green" style="color:var(--green);">&#10003;</div>
+                        <div class="info"><h4>50-State Laws Database</h4><p>Federal, state, and international foster care laws with plain-language explanations</p></div>
+                    </div>
+                    <div class="arch-layer" style="border-left:3px solid var(--green);">
+                        <div class="num icon-green" style="color:var(--green);">&#10003;</div>
+                        <div class="info"><h4>Bridge Connection</h4><p>Social-worker-moderated note exchange between families and children</p></div>
+                    </div>
+                    <div class="arch-layer" style="border-left:3px solid var(--green);">
+                        <div class="num icon-green" style="color:var(--green);">&#10003;</div>
+                        <div class="info"><h4>Life Skills + Resources</h4><p>8 skill modules, national resources, state adoption data, crisis integration</p></div>
+                    </div>
+                    <div class="arch-layer" style="border-left:3px solid var(--green);">
+                        <div class="num icon-green" style="color:var(--green);">&#10003;</div>
+                        <div class="info"><h4>Family Match + Social Worker Tools</h4><p>Adoption resources, interest forms, timelines, moderation panel</p></div>
+                    </div>
+                    <div class="arch-layer" style="border-left:3px solid var(--green);">
+                        <div class="num icon-green" style="color:var(--green);">&#10003;</div>
+                        <div class="info"><h4>Desktop App (Tauri/Rust)</h4><p>Native Windows application with offline access and enhanced privacy</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal" style="margin-top:60px;">
+                <h3 style="font-size:1.4em; margin-bottom:30px; color:#f1f5f9;">Product Roadmap</h3>
+                <div class="timeline">
+                    <div class="timeline-step">
+                        <h4 style="color:var(--green);">Q1 2026 &mdash; Foundation <span style="background:rgba(16,185,129,.15); color:var(--green); padding:2px 10px; border-radius:10px; font-size:.7em; margin-left:8px;">COMPLETE</span></h4>
+                        <p>Core platform launch. AI chat with 3 providers. 50-state laws database. Life skills. Family Match. Social worker tools. Bridge Connection. Desktop app.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <h4 style="color:var(--orange);">Q2 2026 &mdash; Growth <span style="background:rgba(249,115,22,.15); color:var(--orange); padding:2px 10px; border-radius:10px; font-size:.7em; margin-left:8px;">IN PROGRESS</span></h4>
+                        <p>Pilot with 3 state agencies. User accounts &amp; persistent profiles. Mobile-responsive optimization. Outcome tracking dashboard. Community feedback integration.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <h4>Q3-Q4 2026 &mdash; Scale</h4>
+                        <p>Emotional Intelligence Layer launch. Multi-language support (Spanish first). iOS &amp; Android apps. 10-state agency partnerships. Therapist integration portal.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <h4>2027 &mdash; Expand</h4>
+                        <p>National rollout. International expansion (UK, Canada, Australia). Research partnerships. Predictive crisis intervention. AI-powered case matching algorithm.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════ TEAM ════════ -->
+    <section id="team">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label"><span class="line"></span> The Team</span>
+                <h2 class="section-title">Built by someone<br>who lived it.</h2>
+            </div>
+
+            <div class="reveal" style="margin-top:50px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;">
+                <div>
+                    <div style="width:120px; height:120px; border-radius:50%; background:linear-gradient(135deg,var(--purple),var(--pink)); display:flex; align-items:center; justify-content:center; font-size:3em; margin-bottom:24px; box-shadow:0 0 60px rgba(124,58,237,.3);">💜</div>
+                    <div style="font-size:.78em; font-weight:700; color:var(--purple-light); text-transform:uppercase; letter-spacing:2px; margin-bottom:8px;">Founder &amp; Builder</div>
+                    <h3 style="font-size:2em; margin-bottom:16px; color:#f1f5f9;">14 Placements.<br>1 Mission.</h3>
+                    <p style="color:#94a3b8; line-height:1.8; font-size:1.05em;">
+                        HeartMatch wasn't born in a boardroom. It was born from <strong style="color:#e2e8f0;">14 foster care placements</strong>. From knowing what it feels like when every system designed to help you &mdash; forgets you. From aging out with no one to call.
+                    </p>
+                    <p style="color:#94a3b8; line-height:1.8; font-size:1.05em; margin-top:16px;">
+                        This isn't a passion project. It's a <strong style="color:#e2e8f0;">survival project turned solution</strong>. Every feature exists because the founder needed it and it didn't exist.
+                    </p>
+                </div>
+                <div>
+                    <div style="display:flex; flex-direction:column; gap:16px;">
+                        <div style="padding:24px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px;">
+                            <div style="font-weight:700; color:#f1f5f9; margin-bottom:8px;">Deep Domain Expertise</div>
+                            <p style="color:#94a3b8; font-size:.9em; line-height:1.6;">Lived experience in the foster care system provides insight no consultant can replicate. Understands the pain points from the inside.</p>
+                        </div>
+                        <div style="padding:24px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px;">
+                            <div style="font-weight:700; color:#f1f5f9; margin-bottom:8px;">Full-Stack Technical Builder</div>
+                            <p style="color:#94a3b8; font-size:.9em; line-height:1.6;">Designed and built the entire platform: frontend, backend, AI integration, desktop app, 50-state database, and this pitch deck.</p>
+                        </div>
+                        <div style="padding:24px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px;">
+                            <div style="font-weight:700; color:#f1f5f9; margin-bottom:8px;">Hiring Plan</div>
+                            <p style="color:#94a3b8; font-size:.9em; line-height:1.6;">Seeking: Clinical advisor (trauma-informed care), social work partnerships lead, growth/community manager, mobile developer. Advisory board with former foster youth voices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════ THE ASK ════════ -->
+    <section id="ask">
+        <div class="container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label" style="justify-content:center;"><span class="line"></span> The Ask <span class="line"></span></span>
+                <h2 class="section-title">Join the mission.</h2>
+                <p class="section-desc" style="margin:20px auto 0;">We're raising a seed round to take HeartMatch from working prototype to national impact.</p>
+            </div>
+
+            <div class="reveal" style="margin-top:50px; text-align:center; padding:60px 40px; background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(236,72,153,.06)); border:1px solid rgba(124,58,237,.25); border-radius:28px; position:relative; overflow:hidden;">
+                <div style="position:absolute; top:-80px; right:-80px; width:300px; height:300px; background:radial-gradient(circle,rgba(124,58,237,.12),transparent 70%); pointer-events:none;"></div>
+                <div style="font-size:.85em; font-weight:700; color:var(--purple-light); text-transform:uppercase; letter-spacing:3px; margin-bottom:16px;">Seed Round</div>
+                <div style="font-family:'Playfair Display',serif; font-size:clamp(3em,6vw,5em); font-weight:900; background:linear-gradient(135deg,var(--purple-light),var(--pink),var(--orange)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">$1.5M</div>
+                <p style="color:#94a3b8; font-size:1.1em; margin-top:12px;">To build the team, scale the platform, and reach 50,000 youth in year one.</p>
+            </div>
+
+            <div class="reveal" style="margin-top:40px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px;">
+                <div style="padding:28px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px; text-align:center;">
+                    <div style="font-size:2em; font-weight:800; color:var(--purple-light);">35%</div>
+                    <div style="color:#94a3b8; margin-top:8px; font-weight:600;">Engineering &amp; Product</div>
+                    <p style="color:#64748b; font-size:.8em; margin-top:6px;">Mobile apps, EI Layer, scaling infrastructure</p>
+                </div>
+                <div style="padding:28px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px; text-align:center;">
+                    <div style="font-size:2em; font-weight:800; color:var(--pink);">25%</div>
+                    <div style="color:#94a3b8; margin-top:8px; font-weight:600;">Team &amp; Operations</div>
+                    <p style="color:#64748b; font-size:.8em; margin-top:6px;">Key hires: clinical, partnerships, community</p>
+                </div>
+                <div style="padding:28px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px; text-align:center;">
+                    <div style="font-size:2em; font-weight:800; color:var(--blue);">25%</div>
+                    <div style="color:#94a3b8; margin-top:8px; font-weight:600;">Partnerships &amp; Pilots</div>
+                    <p style="color:#64748b; font-size:.8em; margin-top:6px;">State agency pilots, nonprofit partnerships</p>
+                </div>
+                <div style="padding:28px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px; text-align:center;">
+                    <div style="font-size:2em; font-weight:800; color:var(--orange);">15%</div>
+                    <div style="color:#94a3b8; margin-top:8px; font-weight:600;">AI &amp; Infrastructure</div>
+                    <p style="color:#64748b; font-size:.8em; margin-top:6px;">Model training, hosting, security, compliance</p>
+                </div>
+            </div>
+
+            <div class="reveal" style="margin-top:50px; display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+                <div style="padding:36px; background:var(--glass); border:1px solid var(--glass-border); border-radius:20px;">
+                    <h3 style="font-size:1.3em; margin-bottom:20px; color:#f1f5f9;">Also Open To</h3>
+                    <ul style="list-style:none;">
+                        <li style="padding:10px 0; color:#94a3b8; font-size:.95em; display:flex; align-items:flex-start; gap:10px; border-bottom:1px solid var(--glass-border);">
+                            <span style="color:var(--green); font-weight:700;">&#10003;</span> Government grants (SAMHSA, ACF, Children's Bureau)
+                        </li>
+                        <li style="padding:10px 0; color:#94a3b8; font-size:.95em; display:flex; align-items:flex-start; gap:10px; border-bottom:1px solid var(--glass-border);">
+                            <span style="color:var(--green); font-weight:700;">&#10003;</span> Foundation funding (Casey Family Programs, Annie E. Casey)
+                        </li>
+                        <li style="padding:10px 0; color:#94a3b8; font-size:.95em; display:flex; align-items:flex-start; gap:10px; border-bottom:1px solid var(--glass-border);">
+                            <span style="color:var(--green); font-weight:700;">&#10003;</span> Impact investors and social venture capital
+                        </li>
+                        <li style="padding:10px 0; color:#94a3b8; font-size:.95em; display:flex; align-items:flex-start; gap:10px;">
+                            <span style="color:var(--green); font-weight:700;">&#10003;</span> Strategic partnerships with child welfare organizations
+                        </li>
+                    </ul>
+                </div>
+                <div style="padding:36px; background:var(--glass); border:1px solid var(--glass-border); border-radius:20px;">
+                    <h3 style="font-size:1.3em; margin-bottom:20px; color:#f1f5f9;">Year 1 Milestones</h3>
+                    <ul style="list-style:none;">
+                        <li style="padding:10px 0; color:#94a3b8; font-size:.95em; display:flex; align-items:flex-start; gap:10px; border-bottom:1px solid var(--glass-border);">
+                            <span style="color:var(--purple-light); font-weight:700;">01</span> 3 state agency pilot programs launched
+                        </li>
+                        <li style="padding:10px 0; color:#94a3b8; font-size:.95em; display:flex; align-items:flex-start; gap:10px; border-bottom:1px solid var(--glass-border);">
+                            <span style="color:var(--purple-light); font-weight:700;">02</span> 50,000 youth actively using the platform
+                        </li>
+                        <li style="padding:10px 0; color:#94a3b8; font-size:.95em; display:flex; align-items:flex-start; gap:10px; border-bottom:1px solid var(--glass-border);">
+                            <span style="color:var(--purple-light); font-weight:700;">03</span> Mobile apps on iOS &amp; Android
+                        </li>
+                        <li style="padding:10px 0; color:#94a3b8; font-size:.95em; display:flex; align-items:flex-start; gap:10px; border-bottom:1px solid var(--glass-border);">
+                            <span style="color:var(--purple-light); font-weight:700;">04</span> EI Layer beta with measured outcomes
+                        </li>
+                        <li style="padding:10px 0; color:#94a3b8; font-size:.95em; display:flex; align-items:flex-start; gap:10px;">
+                            <span style="color:var(--purple-light); font-weight:700;">05</span> $500K ARR from agency contracts
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Impact Quote -->
             <div class="reveal" style="text-align:center; margin-top:80px; padding:60px 20px; background:var(--glass); border:1px solid var(--glass-border); border-radius:28px;">
                 <p style="font-size:2em; font-family:'Playfair Display',serif; line-height:1.4; max-width:700px; margin:0 auto;">
                     "You are <span style="color:var(--purple-light)">not</span> a burden.<br>
@@ -878,6 +1198,21 @@
                 <p style="color:#94a3b8; margin-top:20px; font-size:1.1em;">
                     &mdash; The core message of HeartMatch
                 </p>
+            </div>
+
+            <!-- CTA -->
+            <div class="reveal" style="text-align:center; margin-top:60px;">
+                <h3 style="font-size:1.6em; margin-bottom:20px; color:#f1f5f9;">Ready to change the system?</h3>
+                <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+                    <a href="mailto:hello@heartmatch.org" class="btn btn-primary" style="font-size:1.1em; padding:18px 40px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        Get in Touch
+                    </a>
+                    <a href="#hero" class="btn btn-ghost" style="font-size:1.1em; padding:18px 40px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        View Demo
+                    </a>
+                </div>
             </div>
         </div>
     </section>

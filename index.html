@@ -96,6 +96,16 @@
                     <span>Family Match</span>
                 </button>
                 
+                <button class="nav-btn" data-view="bridge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 6a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 6a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" transform="translate(0,4) scale(0.8)" stroke-width="2.5"></path>
+                        <path d="M3 20v-2a4 4 0 0 1 4-4M17 20v-2a4 4 0 0 0-4-4"></path>
+                        <path d="M8 12h8" stroke-dasharray="2 2"></path>
+                        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span>Bridge Connection</span>
+                </button>
+                
                 <button class="nav-btn" data-view="social-worker">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
@@ -103,6 +113,15 @@
                         <path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path>
                     </svg>
                     <span>Social Workers</span>
+                </button>
+                
+                <button class="nav-btn" onclick="window.open('/PITCH_DECK.html','_blank')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                    <span>Pitch Deck</span>
                 </button>
                 
                 <button class="nav-btn ei-nav-btn" data-view="ei-layer">
@@ -462,6 +481,227 @@
                                 <p>Want to talk about finding a family? Chat with Heart - our AI is here to answer questions and help you understand the process.</p>
                                 <button class="chat-link-btn" onclick="goToChat('Tell me about how adoption works and what it\'s like to find a forever family')">Talk to Heart About This</button>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bridge Connection View -->
+            <div id="bridge-view" class="view">
+                <div class="view-header">
+                    <h1>Bridge Connection</h1>
+                    <p>Facilitated notes between families and children &mdash; guided by social workers</p>
+                </div>
+                
+                <div class="bridge-intro">
+                    <div class="bridge-intro-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="36" height="36">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <p>Bridge Connection is a safe, moderated space where prospective parents and children in care can exchange notes and begin building trust &mdash; with a social worker reviewing every message before it&rsquo;s delivered.</p>
+                    <p class="bridge-safety-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        All notes are reviewed by an assigned social worker before delivery. No personal contact information is shared.
+                    </p>
+                </div>
+
+                <!-- Role-based tabs -->
+                <div class="bridge-tabs">
+                    <button class="bridge-tab active" data-bridge-tab="my-connections">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        My Connections
+                    </button>
+                    <button class="bridge-tab" data-bridge-tab="send-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        Send a Note
+                    </button>
+                    <button class="bridge-tab" data-bridge-tab="moderation">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Moderation
+                        <span class="bridge-mod-badge" id="mod-badge" style="display:none;">0</span>
+                    </button>
+                </div>
+
+                <!-- My Connections Panel -->
+                <div class="bridge-panel active" id="my-connections-panel">
+                    <div class="bridge-connections-header">
+                        <h3>Your Bridge Connections</h3>
+                        <button class="bridge-new-btn" onclick="showNewConnectionForm()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            New Connection Request
+                        </button>
+                    </div>
+                    
+                    <!-- New Connection Form (hidden by default) -->
+                    <div class="bridge-new-connection-form" id="new-connection-form" style="display:none;">
+                        <h4>Request a New Bridge Connection</h4>
+                        <p class="form-hint">A social worker will review and facilitate the match.</p>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Your Role</label>
+                                <select id="bridge-role">
+                                    <option value="parent">Prospective Parent / Family</option>
+                                    <option value="youth">Youth in Care</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" id="bridge-name" placeholder="First name only">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>A Little About You</label>
+                                <textarea id="bridge-about" rows="3" placeholder="Share something about yourself that you'd like your connection to know..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>What You're Looking For</label>
+                                <textarea id="bridge-looking-for" rows="2" placeholder="What kind of connection are you hoping for?"></textarea>
+                            </div>
+                        </div>
+                        <div class="bridge-form-actions">
+                            <button class="bridge-cancel-btn" onclick="hideNewConnectionForm()">Cancel</button>
+                            <button class="bridge-submit-btn" onclick="submitConnectionRequest()">Submit Request</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Connection cards -->
+                    <div class="bridge-connections-grid" id="bridge-connections-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                    
+                    <div class="bridge-empty-state" id="bridge-empty-state">
+                        <div class="empty-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h4>No connections yet</h4>
+                        <p>Once a social worker matches you with a family or child, your bridge connections will appear here.</p>
+                        <button class="bridge-new-btn" onclick="showNewConnectionForm()">Request a Connection</button>
+                    </div>
+                </div>
+
+                <!-- Send a Note Panel -->
+                <div class="bridge-panel" id="send-note-panel">
+                    <div class="bridge-note-area" id="bridge-note-area">
+                        <!-- Connection selector -->
+                        <div class="bridge-note-header">
+                            <h3>Send a Note</h3>
+                            <p>Choose a connection and write your note. A social worker will review it before delivery.</p>
+                        </div>
+                        
+                        <div class="bridge-note-select-connection" id="note-connection-select">
+                            <label>Send to:</label>
+                            <select id="bridge-note-recipient">
+                                <option value="">Select a connection...</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Note thread (shows past notes for selected connection) -->
+                        <div class="bridge-note-thread" id="bridge-note-thread">
+                            <div class="bridge-thread-empty" id="bridge-thread-empty">
+                                <p>Select a connection above to see your note history and send a new note.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Note compose area -->
+                        <div class="bridge-note-compose" id="bridge-note-compose" style="display:none;">
+                            <div class="bridge-compose-header">
+                                <span class="compose-to" id="compose-to-name">To: ...</span>
+                                <span class="compose-status">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                    Reviewed by social worker before delivery
+                                </span>
+                            </div>
+                            <textarea id="bridge-note-text" rows="4" placeholder="Write your note here... Remember, this is a safe space to share and connect." maxlength="1000"></textarea>
+                            <div class="bridge-compose-footer">
+                                <span class="char-count" id="note-char-count">0 / 1000</span>
+                                <div class="compose-actions">
+                                    <label class="bridge-attach-label">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                                        Add Drawing
+                                    </label>
+                                    <button class="bridge-send-note-btn" onclick="sendBridgeNote()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+                                        Send Note
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moderation Panel (Social Worker Only) -->
+                <div class="bridge-panel" id="moderation-panel">
+                    <div class="bridge-mod-header">
+                        <h3>Note Moderation</h3>
+                        <p>Review and approve notes between matched families and children.</p>
+                    </div>
+                    
+                    <div class="bridge-mod-filters">
+                        <button class="bridge-mod-filter active" data-filter="pending" onclick="filterModNotes('pending')">
+                            Pending Review
+                            <span class="filter-count" id="pending-count">0</span>
+                        </button>
+                        <button class="bridge-mod-filter" data-filter="approved" onclick="filterModNotes('approved')">
+                            Approved
+                        </button>
+                        <button class="bridge-mod-filter" data-filter="flagged" onclick="filterModNotes('flagged')">
+                            Flagged
+                        </button>
+                        <button class="bridge-mod-filter" data-filter="all" onclick="filterModNotes('all')">
+                            All Notes
+                        </button>
+                    </div>
+                    
+                    <div class="bridge-mod-queue" id="bridge-mod-queue">
+                        <!-- Populated by JS -->
+                    </div>
+                    
+                    <div class="bridge-mod-empty" id="bridge-mod-empty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <h4>All caught up!</h4>
+                        <p>No notes pending review right now.</p>
+                    </div>
+                    
+                    <!-- Connection management for social workers -->
+                    <div class="bridge-mod-connections">
+                        <h3>Manage Bridge Connections</h3>
+                        <p>Create and manage matches between families and children.</p>
+                        
+                        <div class="bridge-create-match" id="bridge-create-match">
+                            <h4>Create a New Bridge Match</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Family / Parent Name</label>
+                                    <input type="text" id="match-parent-name" placeholder="Parent's first name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Child / Youth Name</label>
+                                    <input type="text" id="match-child-name" placeholder="Child's first name">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Match Notes (internal - not shared)</label>
+                                    <textarea id="match-notes" rows="2" placeholder="Why this match was made, special considerations..."></textarea>
+                                </div>
+                            </div>
+                            <button class="bridge-submit-btn" onclick="createBridgeMatch()">Create Bridge Match</button>
+                        </div>
+                        
+                        <div class="bridge-all-connections" id="bridge-all-connections">
+                            <!-- All connections listed for social worker -->
                         </div>
                     </div>
                 </div>

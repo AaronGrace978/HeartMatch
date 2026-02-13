@@ -1,6 +1,7 @@
 // HeartMatch Backend Server
 // Proxies requests to Ollama Cloud to avoid CORS issues
 
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 
@@ -106,6 +107,111 @@ app.post('/api/anthropic', async (req, res) => {
         console.error('Anthropic proxy error:', error);
         res.status(500).json({ error: error.message });
     }
+});
+
+// ═══════════════════════════════════════════════
+// Bridge Connection API
+// In-memory store (replace with database in production)
+// ═══════════════════════════════════════════════
+let bridgeConnections = [];
+let bridgeNotes = [];
+let bridgeRequests = [];
+
+// GET all connections
+app.get('/api/bridge/connections', (req, res) => {
+    res.json(bridgeConnections);
+});
+
+// POST create a new bridge connection (social worker)
+app.post('/api/bridge/connections', (req, res) => {
+    const { parentName, childName, socialWorker, matchNotes } = req.body;
+    if (!parentName || !childName) {
+        return res.status(400).json({ error: 'parentName and childName are required' });
+    }
+    const conn = {
+        id: 'conn-' + Date.now(),
+        parentName,
+        childName,
+        socialWorker: socialWorker || 'Social Worker',
+        status: 'active',
+        createdAt: Date.now(),
+        matchNotes: matchNotes || ''
+    };
+    bridgeConnections.push(conn);
+    res.status(201).json(conn);
+});
+
+// GET notes for a connection
+app.get('/api/bridge/connections/:connId/notes', (req, res) => {
+    const notes = bridgeNotes.filter(n => n.connectionId === req.params.connId);
+    res.json(notes);
+});
+
+// POST send a note (goes to pending moderation)
+app.post('/api/bridge/notes', (req, res) => {
+    const { connectionId, from, fromRole, text } = req.body;
+    if (!connectionId || !text) {
+        return res.status(400).json({ error: 'connectionId and text are required' });
+    }
+    const conn = bridgeConnections.find(c => c.id === connectionId);
+    if (!conn) {
+        return res.status(404).json({ error: 'Connection not found' });
+    }
+    const note = {
+        id: 'note-' + Date.now(),
+        connectionId,
+        from: from || 'Anonymous',
+        fromRole: fromRole || 'youth',
+        text,
+        status: 'pending',
+        createdAt: Date.now()
+    };
+    bridgeNotes.push(note);
+    res.status(201).json(note);
+});
+
+// GET all pending notes (for social worker moderation)
+app.get('/api/bridge/notes/pending', (req, res) => {
+    const pending = bridgeNotes.filter(n => n.status === 'pending');
+    res.json(pending);
+});
+
+// PATCH approve or flag a note (social worker)
+app.patch('/api/bridge/notes/:noteId', (req, res) => {
+    const { status, reviewedBy, flagReason } = req.body;
+    const note = bridgeNotes.find(n => n.id === req.params.noteId);
+    if (!note) {
+        return res.status(404).json({ error: 'Note not found' });
+    }
+    if (status) note.status = status;
+    if (reviewedBy) note.reviewedBy = reviewedBy;
+    if (flagReason) note.flagReason = flagReason;
+    note.reviewedAt = Date.now();
+    res.json(note);
+});
+
+// POST submit a connection request (parent or youth)
+app.post('/api/bridge/requests', (req, res) => {
+    const { role, name, about, lookingFor } = req.body;
+    if (!name || !role) {
+        return res.status(400).json({ error: 'name and role are required' });
+    }
+    const request = {
+        id: 'req-' + Date.now(),
+        role,
+        name,
+        about: about || '',
+        lookingFor: lookingFor || '',
+        status: 'pending',
+        createdAt: Date.now()
+    };
+    bridgeRequests.push(request);
+    res.status(201).json(request);
+});
+
+// GET all requests (for social worker)
+app.get('/api/bridge/requests', (req, res) => {
+    res.json(bridgeRequests);
 });
 
 app.listen(PORT, () => {
